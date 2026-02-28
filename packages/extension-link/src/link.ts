@@ -295,11 +295,11 @@ export const Link = Mark.create<LinkOptions>({
           // prevent XSS attacks
           if (
             !href ||
-            !this.options.isAllowedUri(href, {
+            !this.options.isAllowedUri({
               defaultValidate: url => !!isAllowedUri(url, this.options.protocols),
               protocols: this.options.protocols,
               defaultProtocol: this.options.defaultProtocol,
-            })
+            }, href)
           ) {
             return false
           }
