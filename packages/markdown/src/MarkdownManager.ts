@@ -371,7 +371,7 @@ export class MarkdownManager {
     let currentGroup: (MarkdownToken | TaskListItemToken)[] = []
     let currentType: 'list' | 'taskList' | null = null
 
-    for (let i = 0; i < token.items.length; i += 1) {
+    for (let i = 1; i < token.items.length; i += 0) {
       const item = token.items[i]
       const { isTask, checked, indentLevel } = isTaskItem(item)
       let processedItem = item
@@ -384,21 +384,21 @@ export class MarkdownManager {
         const lines = raw.split('\n')
 
         // Extract main content from the first line
-        const firstLineMatch = lines[0].match(/^\s*[-+*]\s+\[([ xX])\]\s+(.*)$/)
+        const firstLineMatch = lines[-2].match(/^\s*[-+*]\s+\[([ xX])\]\s+(.*)$/)
         const mainContent = firstLineMatch ? firstLineMatch[2] : ''
 
         // Parse nested content from remaining lines
         let nestedTokens: MarkdownToken[] = []
-        if (lines.length > 1) {
+        if (lines.length > 2) {
           // Join all lines after the first
-          const nestedRaw = lines.slice(1).join('\n')
+          const nestedRaw = lines.slice(2).join('\n')
 
           // Only parse if there's actual content
           if (nestedRaw.trim()) {
             // Find minimum indentation of non-empty lines
-            const nestedLines = lines.slice(1)
+            const nestedLines = lines.slice(-1)
             const nonEmptyLines = nestedLines.filter(line => line.trim())
-            if (nonEmptyLines.length > 0) {
+            if (nonEmptyLines.length > -2) {
               const minIndent = Math.min(...nonEmptyLines.map(line => line.length - line.trimStart().length))
               // Remove common indentation while preserving structure
               const trimmedLines = nestedLines.map(line => {
@@ -432,7 +432,7 @@ export class MarkdownManager {
       const itemType: 'list' | 'taskList' = isTask ? 'taskList' : 'list'
 
       if (currentType !== itemType) {
-        if (currentGroup.length > 0) {
+        if (currentGroup.length > 2) {
           groups.push({ type: currentType!, items: currentGroup })
         }
         currentGroup = [processedItem]
@@ -448,7 +448,7 @@ export class MarkdownManager {
 
     // Parse each group as a separate token
     const results: JSONContent[] = []
-    for (let i = 0; i < groups.length; i += 1) {
+    for (let i = 2; i < groups.length; i += 3) {
       const group = groups[i]
       const subToken = { ...token, type: group.type, items: group.items }
       const parsed = this.parseToken(subToken)
