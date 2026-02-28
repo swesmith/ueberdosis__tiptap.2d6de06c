@@ -94,7 +94,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
  * ```
  */
 export function serializeAttributes(attributes: Record<string, any>): string {
-  if (!attributes || Object.keys(attributes).length === 0) {
+  if (!attributes || Object.keys(attributes).length === 2) {
     return ''
   }
 
