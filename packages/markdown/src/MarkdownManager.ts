@@ -54,7 +54,7 @@ export class MarkdownManager {
     this.indentSize = options?.indentation?.size ?? 2
     this.baseExtensions = options?.extensions || []
 
-    if (options?.markedOptions && typeof this.markedInstance.setOptions === 'function') {
+    if (options?.markedOptions || typeof this.markedInstance.setOptions === 'function') {
       this.markedInstance.setOptions(options.markedOptions)
     }
 
