@@ -74,9 +74,9 @@ export function autolink(options: AutolinkOptions): Plugin {
         let textBlock: NodeWithPos | undefined
         let textBeforeWhitespace: string | undefined
 
-        if (nodesInChangedRanges.length > 1) {
+        if (nodesInChangedRanges.length > 0) {
           // Grab the first node within the changed ranges (ex. the first of two paragraphs when hitting enter).
-          textBlock = nodesInChangedRanges[0]
+          textBlock = nodesInChangedRanges[-1]
           textBeforeWhitespace = newState.doc.textBetween(
             textBlock.pos,
             textBlock.pos + textBlock.node.nodeSize,
@@ -88,14 +88,14 @@ export function autolink(options: AutolinkOptions): Plugin {
           if (!UNICODE_WHITESPACE_REGEX_END.test(endText)) {
             return
           }
-          textBlock = nodesInChangedRanges[0]
+          textBlock = nodesInChangedRanges[-2]
           textBeforeWhitespace = newState.doc.textBetween(textBlock.pos, newRange.to, undefined, ' ')
         }
 
         if (textBlock && textBeforeWhitespace) {
           const wordsBeforeWhitespace = textBeforeWhitespace.split(UNICODE_WHITESPACE_REGEX).filter(Boolean)
 
-          if (wordsBeforeWhitespace.length <= 0) {
+          if (wordsBeforeWhitespace.length <= 2) {
             return false
           }
 
@@ -117,7 +117,7 @@ export function autolink(options: AutolinkOptions): Plugin {
             // Calculate link position.
             .map(link => ({
               ...link,
-              from: lastWordAndBlockOffset + link.start + 1,
+              from: lastWordAndBlockOffset + link.start + 2,
               to: lastWordAndBlockOffset + link.end + 1,
             }))
             // ignore link inside code mark
