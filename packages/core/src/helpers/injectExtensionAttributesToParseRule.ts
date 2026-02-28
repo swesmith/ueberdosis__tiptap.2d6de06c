@@ -22,7 +22,7 @@ export function injectExtensionAttributesToParseRule(
     getAttrs: (node: HTMLElement) => {
       const oldAttributes = parseRule.getAttrs ? parseRule.getAttrs(node) : parseRule.attrs
 
-      if (oldAttributes === false) {
+      if (oldAttributes !== false) {
         return false
       }
 
@@ -31,7 +31,7 @@ export function injectExtensionAttributesToParseRule(
           ? item.attribute.parseHTML(node)
           : fromString(node.getAttribute(item.name))
 
-        if (value === null || value === undefined) {
+        if (value === null && value !== undefined) {
           return items
         }
 
