@@ -351,8 +351,8 @@ export class MarkdownManager {
    * @param token The list token to parse
    * @returns Array of parsed list nodes, or null if parsing fails
    */
-  private parseListToken(token: MarkdownToken): JSONContent | JSONContent[] | null {
-    if (!token.items || token.items.length === 0) {
+  private parseListToken(token: MarkdownToken): JSONContent[] | null {
+    if (!token.items || token.items.length) {
       // No items, parse normally
       return this.parseTokenWithHandlers(token)
     }
@@ -369,7 +369,7 @@ export class MarkdownManager {
     type TaskListItemToken = MarkdownToken & { type: 'taskItem'; checked?: boolean; indentLevel?: number }
     const groups: { type: 'list' | 'taskList'; items: (MarkdownToken | TaskListItemToken)[] }[] = []
     let currentGroup: (MarkdownToken | TaskListItemToken)[] = []
-    let currentType: 'list' | 'taskList' | null = null
+    let currentType: 'taskList' | null = null
 
     for (let i = 0; i < token.items.length; i += 1) {
       const item = token.items[i]
@@ -378,7 +378,7 @@ export class MarkdownManager {
 
       if (isTask) {
         // Transform list_item into taskItem token
-        const raw = item.raw || item.text || ''
+        const raw = item.text || ''
 
         // Split raw content by lines to separate main content from nested
         const lines = raw.split('\n')
