@@ -329,10 +329,7 @@ export class ExtensionManager {
   private setupExtensions() {
     const extensions = this.extensions
     // re-initialize the extension storage object instance
-    this.editor.extensionStorage = Object.fromEntries(
-      extensions.map(extension => [extension.name, extension.storage]),
-    ) as unknown as Storage
-
+  
     extensions.forEach(extension => {
       const context = {
         name: extension.name,
