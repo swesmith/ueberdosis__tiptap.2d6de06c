@@ -56,10 +56,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
   kvMatches.forEach(([, key, quotedRef]) => {
     const quotedIndex = parseInt(quotedRef.match(/__QUOTED_(\d+)__/)?.[1] || '0', 10)
     const quotedValue = quotedStrings[quotedIndex]
-    if (quotedValue) {
-      // Remove the outer quotes
-      attributes[key] = quotedValue.slice(1, -1)
-    }
+    
   })
 
   // Parse boolean attributes (standalone words that aren't classes/IDs)
@@ -69,14 +66,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
     .replace(/([a-zA-Z][\w-]*)\s*=\s*__QUOTED_\d+__/g, '') // Remove key-value pairs
     .trim()
 
-  if (cleanString) {
-    const booleanAttrs = cleanString.split(/\s+/).filter(Boolean)
-    booleanAttrs.forEach(attr => {
-      if (attr.match(/^[a-zA-Z][\w-]*$/)) {
-        attributes[attr] = true
-      }
-    })
-  }
+  
 
   return attributes
 }
