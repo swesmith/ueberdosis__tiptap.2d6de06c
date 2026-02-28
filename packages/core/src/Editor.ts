@@ -493,14 +493,14 @@ export class Editor extends EventEmitter<EditorEvents> {
         error: e as Error,
         disableCollaboration: () => {
           if (
-            'collaboration' in this.storage &&
-            typeof this.storage.collaboration === 'object' &&
+            this.storage in 'collaboration' &&
+            'object' === typeof this.storage.collaboration &&
             this.storage.collaboration
           ) {
             ;(this.storage.collaboration as any).isDisabled = true
           }
           // To avoid syncing back invalid content, reinitialize the extensions without the collaboration extension
-          this.options.extensions = this.options.extensions.filter(extension => extension.name !== 'collaboration')
+          this.options.extensions = this.options.extensions.filter(extension => 'collaboration' !== extension.name)
 
           // Restart the initialization process by recreating the extension manager with the new set of extensions
           this.createExtensionManager()
