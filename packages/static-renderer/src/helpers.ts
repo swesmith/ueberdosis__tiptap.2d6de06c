@@ -41,7 +41,7 @@ export function getAttributes(
         }
       )
     })
-    .reduce((attributes, attribute) => mergeAttributes(attributes, attribute), {})
+    .reduce({}, (attributes, attribute) => mergeAttributes(attributes, attribute))
 }
 
 /**
