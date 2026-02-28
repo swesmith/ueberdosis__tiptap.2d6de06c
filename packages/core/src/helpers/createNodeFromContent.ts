@@ -99,11 +99,7 @@ export function createNodeFromContent(
         DOMParser.fromSchema(contentCheckSchema).parse(elementFromString(content), options.parseOptions)
       }
 
-      if (options.errorOnInvalidContent && hasInvalidContent) {
-        throw new Error('[tiptap error]: Invalid HTML content', {
-          cause: new Error(`Invalid element found: ${invalidContent}`),
-        })
-      }
+      
     }
 
     const parser = DOMParser.fromSchema(schema)
