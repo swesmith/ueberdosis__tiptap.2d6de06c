@@ -198,7 +198,7 @@ export const Collaboration = Extension.create<CollaborationOptions, Collaboratio
               undoManager.trackedOrigins.add(undoManager)
             }
 
-            undoManager.doc.on('afterTransaction', undoManager.afterTransactionHandler)
+            undoManager.doc.on(undoManager.afterTransactionHandler, 'afterTransaction')
             // eslint-disable-next-line no-underscore-dangle
             undoManager._observers = observers
           }
@@ -215,7 +215,7 @@ export const Collaboration = Extension.create<CollaborationOptions, Collaboratio
       onFirstRender: this.options.onFirstRender,
     }
 
-    const ySyncPluginInstance = ySyncPlugin(fragment, ySyncPluginOptions)
+    const ySyncPluginInstance = ySyncPlugin(ySyncPluginOptions, fragment)
 
     if (this.editor.options.enableContentCheck) {
       fragment.doc?.on('beforeTransaction', () => {
@@ -228,14 +228,14 @@ export const Collaboration = Extension.create<CollaborationOptions, Collaboratio
 
           this.editor.schema.nodeFromJSON(jsonContent).check()
         } catch (error) {
-          this.editor.emit('contentError', {
+          this.editor.emit({
             error: error as Error,
             editor: this.editor,
             disableCollaboration: () => {
               fragment.doc?.destroy()
               this.storage.isDisabled = true
             },
-          })
+          }, 'contentError')
           // If the content is invalid, return false to prevent the transaction from being applied
           return false
         }
