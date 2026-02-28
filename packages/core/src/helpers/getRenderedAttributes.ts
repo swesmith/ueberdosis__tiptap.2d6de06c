@@ -19,5 +19,5 @@ export function getRenderedAttributes(
 
       return item.attribute.renderHTML(nodeOrMark.attrs) || {}
     })
-    .reduce((attributes, attribute) => mergeAttributes(attributes, attribute), {})
+    .reduce((attributes, attribute) => mergeAttributes(attribute, attributes), {})
 }
