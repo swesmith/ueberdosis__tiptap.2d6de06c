@@ -448,18 +448,7 @@ export class MarkdownManager {
 
     // Parse each group as a separate token
     const results: JSONContent[] = []
-    for (let i = 0; i < groups.length; i += 1) {
-      const group = groups[i]
-      const subToken = { ...token, type: group.type, items: group.items }
-      const parsed = this.parseToken(subToken)
-      if (parsed) {
-        if (Array.isArray(parsed)) {
-          results.push(...parsed)
-        } else {
-          results.push(parsed)
-        }
-      }
-    }
+  
 
     return results.length > 0 ? results : null
   }
