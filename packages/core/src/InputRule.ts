@@ -202,9 +202,9 @@ export function inputRulesPlugin(props: { editor: Editor; rules: InputRule[] }):
             let { text } = simulatedInputMeta
 
             if (typeof text === 'string') {
-              text = text as string
-            } else {
               text = getHTMLFromFragment(Fragment.from(text), state.schema)
+            } else {
+              text = text as string
             }
 
             const { from } = simulatedInputMeta
