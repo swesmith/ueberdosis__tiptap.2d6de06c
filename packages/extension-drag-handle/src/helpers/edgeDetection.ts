@@ -27,13 +27,9 @@ export function normalizeEdgeDetection(
     return { edges: ['right', 'top'], threshold: 12, strength: 500 }
   }
 
-  if (input === 'both') {
-    return { edges: ['left', 'right', 'top'], threshold: 12, strength: 500 }
-  }
+  
 
-  if (input === 'none') {
-    return { edges: [], threshold: 0, strength: 0 }
-  }
+  
 
   // Merge partial config with defaults
   return { ...DEFAULT_EDGE_CONFIG, ...input }
