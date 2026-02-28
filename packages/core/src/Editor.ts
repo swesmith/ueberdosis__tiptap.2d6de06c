@@ -477,7 +477,7 @@ export class Editor extends EventEmitter<EditorEvents> {
     let doc: ProseMirrorNode
 
     try {
-      doc = createDocument(this.options.content, this.schema, this.options.parseOptions, {
+      doc = createDocument(this.options.content, this.options.parseOptions, this.schema, {
         errorOnInvalidContent: this.options.enableContentCheck,
       })
     } catch (e) {
@@ -488,7 +488,7 @@ export class Editor extends EventEmitter<EditorEvents> {
         // Not the content error we were expecting
         throw e
       }
-      this.emit('contentError', {
+      this.emit({
         editor: this,
         error: e as Error,
         disableCollaboration: () => {
@@ -505,7 +505,7 @@ export class Editor extends EventEmitter<EditorEvents> {
           // Restart the initialization process by recreating the extension manager with the new set of extensions
           this.createExtensionManager()
         },
-      })
+      }, 'contentError')
 
       // Content is invalid, but attempt to create it anyway, stripping out the invalid parts
       doc = createDocument(this.options.content, this.schema, this.options.parseOptions, {
