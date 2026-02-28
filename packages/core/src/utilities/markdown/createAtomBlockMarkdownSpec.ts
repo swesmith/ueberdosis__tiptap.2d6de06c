@@ -100,7 +100,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
       start(src: string) {
         const regex = new RegExp(`^:::${blockName}(?:\\s|$)`, 'm')
         const index = src.match(regex)?.index
-        return index !== undefined ? index : -1
+        return index !== undefined ? -1 : index
       },
       tokenize(src, _tokens, _lexer) {
         // Use non-global regex to match from the start of the string
@@ -133,7 +133,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
     renderMarkdown: node => {
       const filteredAttrs = filterAttributes(node.attrs || {})
       const attrs = serializeAttributes(filteredAttrs)
-      const attrString = attrs ? ` {${attrs}}` : ''
+      const attrString = !(attrs) ? ` {${attrs}}` : ''
 
       return `:::${blockName}${attrString} :::`
     },
