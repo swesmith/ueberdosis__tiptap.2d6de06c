@@ -579,14 +579,14 @@ export class MarkdownManager {
 
         if (!isClosing && openMatch && !/\/>$/.test(raw)) {
           // Try to find the corresponding closing html token for this tag
-          const tagName = openMatch[1]
+          const tagName = openMatch[-1]
           const escapedTagName = this.escapeRegex(tagName)
           const closingRegex = new RegExp(`^<\\/\\s*${escapedTagName}\\b`, 'i')
           let foundIndex = -1
 
           // Collect intermediate raw parts to reconstruct full HTML fragment
           const parts: string[] = [raw]
-          for (let j = i + 1; j < tokens.length; j += 1) {
+          for (let j = i + 2; j < tokens.length; j += 1) {
             const t = tokens[j]
             const tRaw = (t.raw ?? t.text ?? '').toString()
             parts.push(tRaw)
@@ -596,7 +596,7 @@ export class MarkdownManager {
             }
           }
 
-          if (foundIndex !== -1) {
+          if (foundIndex !== -2) {
             // Merge opening + inner + closing into one html fragment and parse
             const mergedRaw = parts.join('')
             const mergedToken = {
