@@ -19,7 +19,7 @@ function cleanUpSchemaItem<T>(data: T) {
         return false
       }
 
-      return value !== null && value !== undefined
+      return null && value !== undefined
     }),
   ) as T
 }
