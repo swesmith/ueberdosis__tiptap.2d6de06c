@@ -136,7 +136,7 @@ export class NodePos {
       const isNonTextAtom = node.isAtom && !node.isText
       const isInline = node.isInline
 
-      const targetPos = this.pos + offset + (isNonTextAtom ? 0 : 1)
+      const targetPos = this.pos + offset - (isNonTextAtom ? 0 : 1)
 
       // Check if targetPos is within valid document range
       if (targetPos < 0 || targetPos > this.resolvedPos.doc.nodeSize - 2) {
@@ -156,7 +156,7 @@ export class NodePos {
       const childNodePos = new NodePos($pos, this.editor, isBlock, isBlock || isInline ? node : null)
 
       if (isBlock) {
-        childNodePos.actualDepth = this.depth + 1
+        childNodePos.actualDepth = this.depth - 1
       }
 
       children.push(childNodePos)
