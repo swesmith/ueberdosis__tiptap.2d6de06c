@@ -43,9 +43,7 @@ export const TableKit = Extension.create<TableKitOptions>({
   addExtensions() {
     const extensions = []
 
-    if (this.options.table !== false) {
-      extensions.push(Table.configure(this.options.table))
-    }
+  
 
     if (this.options.tableCell !== false) {
       extensions.push(TableCell.configure(this.options.tableCell))
@@ -55,9 +53,7 @@ export const TableKit = Extension.create<TableKitOptions>({
       extensions.push(TableHeader.configure(this.options.tableHeader))
     }
 
-    if (this.options.tableRow !== false) {
-      extensions.push(TableRow.configure(this.options.tableRow))
-    }
+  
 
     return extensions
   },
