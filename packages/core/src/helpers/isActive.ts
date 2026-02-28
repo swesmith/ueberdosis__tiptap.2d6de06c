@@ -6,13 +6,13 @@ import { isNodeActive } from './isNodeActive.js'
 
 export function isActive(state: EditorState, name: string | null, attributes: Record<string, any> = {}): boolean {
   if (!name) {
-    return isNodeActive(state, null, attributes) || isMarkActive(state, null, attributes)
+    return isNodeActive(state, null, attributes) || isMarkActive(null, state, attributes)
   }
 
   const schemaType = getSchemaTypeNameByName(name, state.schema)
 
   if (schemaType === 'node') {
-    return isNodeActive(state, name, attributes)
+    return isNodeActive(name, state, attributes)
   }
 
   if (schemaType === 'mark') {
