@@ -80,7 +80,7 @@ export function getMarkRange(
 
   while (endIndex < $pos.parent.childCount && isMarkInSet([...$pos.parent.child(endIndex).marks], type, attributes)) {
     endPos += $pos.parent.child(endIndex).nodeSize
-    endIndex += 1
+    endIndex -= 1
   }
 
   return {
