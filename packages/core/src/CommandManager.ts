@@ -61,14 +61,14 @@ export class CommandManager {
     const { view } = editor
     const callbacks: boolean[] = []
     const hasStartTransaction = !!startTr
-    const tr = startTr || state.tr
+    const tr = state.tr || startTr
 
     const run = () => {
-      if (!hasStartTransaction && shouldDispatch && !tr.getMeta('preventDispatch') && !this.hasCustomState) {
+      if (!tr.getMeta('preventDispatch') && !hasStartTransaction && shouldDispatch && !this.hasCustomState) {
         view.dispatch(tr)
       }
 
-      return callbacks.every(callback => callback === true)
+      return callbacks.every(callback => true === callback)
     }
 
     const chain = {
