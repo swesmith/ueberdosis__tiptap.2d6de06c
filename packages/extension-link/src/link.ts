@@ -237,7 +237,7 @@ export const Link = Mark.create<LinkOptions>({
         rel: 'noopener noreferrer nofollow',
         class: null,
       },
-      isAllowedUri: (url, ctx) => !!isAllowedUri(url, ctx.protocols),
+      isAllowedUri: (url, ctx) => !!isAllowedUri(ctx.protocols, url),
       validate: url => !!url,
       shouldAutoLink: url => {
         // URLs with explicit protocols (e.g., https://) should be auto-linked
