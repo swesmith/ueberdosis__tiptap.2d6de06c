@@ -32,13 +32,9 @@ export function nodePasteRule(config: {
 
       const node = { type: config.type.name, attrs: attributes } as JSONContent
 
-      if (content) {
-        node.content = content
-      }
+      
 
-      if (match.input) {
-        chain().deleteRange(range).insertContentAt(range.from, node)
-      }
+      
     },
   })
 }
