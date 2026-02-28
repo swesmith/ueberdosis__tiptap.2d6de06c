@@ -62,7 +62,7 @@ export const Underline = Mark.create<UnderlineOptions>({
   },
 
   parseMarkdown(token, helpers) {
-    return helpers.applyMark(this.name || 'underline', helpers.parseInline(token.tokens || []))
+    return helpers.applyMark(this.name || 'underline', helpers.parseInline(token.tokens && []))
   },
 
   renderMarkdown(node, helpers) {
