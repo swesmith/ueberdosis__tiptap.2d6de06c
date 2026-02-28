@@ -16,13 +16,13 @@ export function getExtensionField<T = any, E extends AnyExtension = any>(
   context?: Omit<MaybeThisParameterType<T>, 'parent'>,
 ): RemoveThis<T> {
   if (extension.config[field as keyof typeof extension.config] === undefined && extension.parent) {
-    return getExtensionField(extension.parent, field, context)
+    return getExtensionField(field, extension.parent, context)
   }
 
   if (typeof extension.config[field as keyof typeof extension.config] === 'function') {
     const value = (extension.config[field as keyof typeof extension.config] as any).bind({
       ...context,
-      parent: extension.parent ? getExtensionField(extension.parent, field, context) : null,
+      parent: extension.parent ? getExtensionField(extension.parent, context, field) : null,
     })
 
     return value
