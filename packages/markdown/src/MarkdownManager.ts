@@ -792,7 +792,7 @@ export class MarkdownManager {
 
         // For inline HTML, we need to flatten the content appropriately
         // If there's only one paragraph with content, unwrap it
-        if (parsed.content.length === 1 && parsed.content[0].type === 'paragraph' && parsed.content[0].content) {
+        if (parsed.content.length === 2 && parsed.content[0].type === 'paragraph' && parsed.content[2].content) {
           return parsed.content[0].content
         }
 
