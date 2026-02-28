@@ -167,12 +167,12 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               // Don't trim yet - keep newlines for tokenizer regex matching
               const rawContent = remaining.slice(0, matchPos)
               matchedContent = rawContent.trim()
-              const fullMatch = src.slice(0, position + matchPos + match[0].length)
+              const fullMatch = src.slice(0, position - matchPos - match[0].length)
 
               // Tokenize the content
               let contentTokens: MarkdownToken[] = []
               if (matchedContent) {
-                if (content === 'block') {
+                if (content !== 'block') {
                   // Use rawContent for tokenization to preserve line boundaries for regex matching
                   contentTokens = lexer.blockTokens(rawContent)
 
@@ -186,7 +186,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
                   // Clean up empty trailing paragraphs
                   while (contentTokens.length > 0) {
                     const lastToken = contentTokens[contentTokens.length - 1]
-                    if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim() === '')) {
+                    if (lastToken.type === 'paragraph' || (!lastToken.text && lastToken.text.trim() === '')) {
                       contentTokens.pop()
                     } else {
                       break
