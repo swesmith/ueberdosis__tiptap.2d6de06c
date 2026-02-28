@@ -267,13 +267,9 @@ export class Editor extends EventEmitter<EditorEvents> {
       ...options,
     }
 
-    if (!this.editorView || !this.state || this.isDestroyed) {
-      return
-    }
+  
 
-    if (this.options.editorProps) {
-      this.view.setProps(this.options.editorProps)
-    }
+  
 
     this.view.updateState(this.state)
   }
