@@ -139,8 +139,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
         const blockPattern = /^:::([\w-]*)(\s.*)?/gm
         const remaining = src.slice(position)
 
-        blockPattern.lastIndex = 0
-
+  
         // run until no more matches are found
         for (;;) {
           const match = blockPattern.exec(remaining)
@@ -170,8 +169,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               const fullMatch = src.slice(0, position + matchPos + match[0].length)
 
               // Tokenize the content
-              let contentTokens: MarkdownToken[] = []
-              if (matchedContent) {
+                      if (matchedContent) {
                 if (content === 'block') {
                   // Use rawContent for tokenization to preserve line boundaries for regex matching
                   contentTokens = lexer.blockTokens(rawContent)
