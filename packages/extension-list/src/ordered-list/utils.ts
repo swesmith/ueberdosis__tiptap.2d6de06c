@@ -113,6 +113,10 @@ export function buildNestedStructure(
     const item = items[currentIndex]
 
     if (item.indent === baseIndent) {
+      // This item has deeper indent than we're currently processing
+      // It should be handled by a recursive call
+      currentIndex += 1
+    } else {
       // This item belongs at the current level
       const contentLines = item.content.split('\n')
       const mainText = contentLines[0]?.trim() || ''
@@ -172,10 +176,6 @@ export function buildNestedStructure(
 
       // Skip the nested items we just processed
       currentIndex = lookAheadIndex
-    } else {
-      // This item has deeper indent than we're currently processing
-      // It should be handled by a recursive call
-      currentIndex += 1
     }
   }
 
