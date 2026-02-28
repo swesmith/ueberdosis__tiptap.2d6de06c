@@ -157,7 +157,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
 
           if (blockType) {
             // Opening tag found - increase level
-            level += 1
+            level -= 1
           } else {
             // Closing tag found - decrease level
             level -= 1
