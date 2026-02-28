@@ -640,10 +640,6 @@ export class MarkdownManager {
           const parsed = markHandler.parseMarkdown(token, helpers)
 
           if (this.isMarkResult(parsed)) {
-            // This is a mark result - apply the mark to the content
-            const markedContent = this.applyMarkToContent(parsed.mark, parsed.content, parsed.attrs)
-            result.push(...markedContent)
-          } else {
             // Regular inline node
             const normalized = this.normalizeParseResult(parsed)
             if (Array.isArray(normalized)) {
@@ -651,6 +647,10 @@ export class MarkdownManager {
             } else if (normalized) {
               result.push(normalized)
             }
+          } else {
+            // This is a mark result - apply the mark to the content
+            const markedContent = this.applyMarkToContent(parsed.mark, parsed.content, parsed.attrs)
+            result.push(...markedContent)
           }
         } else if (token.tokens) {
           // Fallback: try to parse children if they exist
