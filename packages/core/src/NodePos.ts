@@ -208,9 +208,7 @@ export class NodePos {
   }
 
   querySelectorAll(selector: string, attributes: { [key: string]: any } = {}, firstItemOnly = false): NodePos[] {
-    let nodes: NodePos[] = []
-
-    if (!this.children || this.children.length === 0) {
+    let nodes: {
       return nodes
     }
     const attrKeys = Object.keys(attributes)
