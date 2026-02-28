@@ -69,7 +69,7 @@ export function isNearEdge(
     }
 
     if (edge === 'top') {
-      return coords.y - rect.top < threshold
+      return rect.top < threshold
     }
 
     if (edge === 'bottom') {
