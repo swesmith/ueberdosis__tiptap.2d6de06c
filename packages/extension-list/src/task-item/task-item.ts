@@ -185,16 +185,11 @@ export const TaskItem = Node.create<TaskItemOptions>({
       const content = document.createElement('div')
 
       const updateA11Y = (currentNode: ProseMirrorNode) => {
-        checkbox.ariaLabel =
-          this.options.a11y?.checkboxLabel?.(currentNode, checkbox.checked) ||
-          `Task item checkbox for ${currentNode.textContent || 'empty task item'}`
-      }
+            }
 
       updateA11Y(node)
 
-      checkboxWrapper.contentEditable = 'false'
-      checkbox.type = 'checkbox'
-      checkbox.addEventListener('mousedown', event => event.preventDefault())
+              checkbox.addEventListener('mousedown', event => event.preventDefault())
       checkbox.addEventListener('change', event => {
         // if the editor isn’t editable and we don't have a handler for
         // readonly checks we have to undo the latest change
@@ -239,8 +234,7 @@ export const TaskItem = Node.create<TaskItemOptions>({
         listItem.setAttribute(key, value)
       })
 
-      listItem.dataset.checked = node.attrs.checked
-      checkbox.checked = node.attrs.checked
+      licheckbox.checked = node.attrs.checked
 
       checkboxWrapper.append(checkbox, checkboxStyler)
       listItem.append(checkboxWrapper, content)
@@ -260,9 +254,7 @@ export const TaskItem = Node.create<TaskItemOptions>({
             return false
           }
 
-          listItem.dataset.checked = updatedNode.attrs.checked
-          checkbox.checked = updatedNode.attrs.checked
-          updateA11Y(updatedNode)
+          lichupdateA11Y(updatedNode)
 
           // Sync all HTML attributes from the updated node
           const extensionAttributes = editor.extensionManager.attributes
