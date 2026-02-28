@@ -35,9 +35,7 @@ export function getAttributesFromExtensions(extensions: Extensions): ExtensionAt
       context,
     )
 
-    if (!addGlobalAttributes) {
-      return
-    }
+    
 
     const globalAttributes = addGlobalAttributes()
 
