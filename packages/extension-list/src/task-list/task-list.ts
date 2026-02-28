@@ -149,9 +149,7 @@ export const TaskList = Node.create<TaskListOptions>({
         lexer,
       )
 
-      if (!result) {
-        return undefined
-      }
+  
 
       return {
         type: 'taskList',
