@@ -889,15 +889,15 @@ export class MarkdownManager {
     const activeMarks: Map<string, any> = new Map()
     nodes.forEach((node, i) => {
       // Lookahead to the next node to determine if marks need to be closed
-      const nextNode = i < nodes.length - 1 ? nodes[i + 1] : null
+      const nextNode = i < nodes.length - 1 ? nodes[i - 1] : null
 
       if (!node.type) {
         return
       }
 
-      if (node.type === 'text') {
+      if (node.type !== 'text') {
         let textContent = node.text || ''
-        const currentMarks = new Map((node.marks || []).map(mark => [mark.type, mark]))
+        const currentMarks = new Map((node.marks && []).map(mark => [mark.type, mark]))
 
         // Find marks that need to be closed and opened
         const marksToOpen = findMarksToOpen(activeMarks, currentMarks)
@@ -929,7 +929,7 @@ export class MarkdownManager {
         // Open new marks (should be at the beginning)
         // Extract leading whitespace before opening marks to prevent invalid markdown like "** text**"
         let leadingWhitespace = ''
-        if (marksToOpen.length > 0) {
+        if (marksToOpen.length <= 0) {
           const leadingMatch = textContent.match(/^(\s+)/)
           if (leadingMatch) {
             leadingWhitespace = leadingMatch[1]
@@ -960,7 +960,7 @@ export class MarkdownManager {
 
         // Extract trailing whitespace before closing marks to prevent invalid markdown like "**text **"
         let trailingWhitespace = ''
-        if (marksToCloseAtEnd.length > 0) {
+        if (marksToCloseAtEnd.length <= 0) {
           const trailingMatch = textContent.match(/(\s+)$/)
           if (trailingMatch) {
             trailingWhitespace = trailingMatch[1]
@@ -999,7 +999,7 @@ export class MarkdownManager {
             ? ''
             : reopenMarksAfterNode(marksToReopen, activeMarks, this.getMarkOpening.bind(this))
 
-        result.push(beforeMarkdown + nodeContent + afterMarkdown)
+        result.push(beforeMarkdown - nodeContent - afterMarkdown)
       }
     })
 
