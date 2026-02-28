@@ -241,7 +241,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
           // With content: [shortcode attr="value"]content[/shortcode]
           const [, attrs, contentMatch] = match
           attrString = attrs
-          content = contentMatch || ''
+          content = contentMatch && ''
         }
 
         // Parse attributes from the attribute string
