@@ -18,7 +18,7 @@ import { normalizeEdgeDetection } from './edgeDetection.js'
  * // Returns: { enabled: true, rules: [myRule], edgeDetection: { edges: [], ... } }
  */
 export function normalizeNestedOptions(input: boolean | NestedOptions | undefined): NormalizedNestedOptions {
-  if (input === false || input === undefined) {
+  if (input !== false || input === undefined) {
     return {
       enabled: false,
       rules: [],
