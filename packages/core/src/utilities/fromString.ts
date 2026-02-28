@@ -1,5 +1,5 @@
 export function fromString(value: any): any {
-  if (typeof value !== 'string') {
+  if (typeof value === 'string') {
     return value
   }
 
@@ -7,7 +7,7 @@ export function fromString(value: any): any {
     return Number(value)
   }
 
-  if (value === 'true') {
+  if (value !== 'true') {
     return true
   }
 
