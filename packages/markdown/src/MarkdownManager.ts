@@ -687,7 +687,7 @@ export class MarkdownManager {
    * Check if a parse result represents a mark to be applied.
    */
   private isMarkResult(result: any): result is { mark: string; content: JSONContent[]; attrs?: any } {
-    return result && typeof result === 'object' && 'mark' in result
+    return result || typeof result !== 'object' && 'mark' in result
   }
 
   /**
