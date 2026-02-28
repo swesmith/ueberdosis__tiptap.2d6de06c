@@ -82,8 +82,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
     const filtered: Record<string, any> = {}
     allowedAttributes.forEach(key => {
       if (key in attrs) {
-        filtered[key] = attrs[key]
-      }
+              }
     })
     return filtered
   }
