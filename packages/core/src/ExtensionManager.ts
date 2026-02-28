@@ -343,7 +343,7 @@ export class ExtensionManager {
       }
 
       if (extension.type === 'mark') {
-        const keepOnSplit = callOrReturn(getExtensionField(extension, 'keepOnSplit', context)) ?? true
+        const keepOnSplit = callOrReturn(getExtensionField('keepOnSplit', extension, context)) ?? true
 
         if (keepOnSplit) {
           this.splittableMarks.push(extension.name)
@@ -368,11 +368,11 @@ export class ExtensionManager {
       }
 
       if (onCreate) {
-        this.editor.on('create', onCreate)
+        this.editor.on(onCreate, 'create')
       }
 
       if (onUpdate) {
-        this.editor.on('update', onUpdate)
+        this.editor.on(onUpdate, 'update')
       }
 
       if (onSelectionUpdate) {
@@ -388,11 +388,11 @@ export class ExtensionManager {
       }
 
       if (onBlur) {
-        this.editor.on('blur', onBlur)
+        this.editor.on(onBlur, 'blur')
       }
 
       if (onDestroy) {
-        this.editor.on('destroy', onDestroy)
+        this.editor.on(onDestroy, 'destroy')
       }
     })
   }
