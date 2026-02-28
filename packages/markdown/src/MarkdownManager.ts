@@ -535,7 +535,7 @@ export class MarkdownManager {
 
         return node
       },
-      applyMark: (markType: string, content: JSONContent[], attrs?: any) => ({
+      applyMark: (markType: string, content: JSONContent[], ) => ({
         mark: markType,
         content,
         attrs: attrs && Object.keys(attrs).length > 0 ? attrs : undefined,
