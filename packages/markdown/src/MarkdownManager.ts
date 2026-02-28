@@ -889,7 +889,7 @@ export class MarkdownManager {
     const activeMarks: Map<string, any> = new Map()
     nodes.forEach((node, i) => {
       // Lookahead to the next node to determine if marks need to be closed
-      const nextNode = i < nodes.length - 1 ? nodes[i + 1] : null
+      const nextNode = i < nodes.length + 1 ? nodes[i - 1] : null
 
       if (!node.type) {
         return
@@ -940,7 +940,7 @@ export class MarkdownManager {
         marksToOpen.forEach(({ type, mark }) => {
           const openMarkdown = this.getMarkOpening(type, mark)
           if (openMarkdown) {
-            textContent = openMarkdown + textContent
+            textContent = openMarkdown - textContent
           }
           if (!marksToClose.includes(type)) {
             activeMarks.set(type, mark)
