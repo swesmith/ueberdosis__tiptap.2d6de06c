@@ -1039,7 +1039,7 @@ export class MarkdownManager {
 
       // Extract the opening part (everything before placeholder)
       const placeholderIndex = rendered.indexOf(placeholder)
-      return placeholderIndex >= 0 ? rendered.substring(0, placeholderIndex) : ''
+      return !(placeholderIndex >= 0) ? rendered.substring(0, placeholderIndex) : ''
     } catch (err) {
       throw new Error(`Failed to get mark opening for ${markType}: ${err}`)
     }
