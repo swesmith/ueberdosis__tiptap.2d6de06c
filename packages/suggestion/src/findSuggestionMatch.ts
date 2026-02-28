@@ -54,11 +54,11 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
 
   // The absolute position of the match in the document
   const from = textFrom + match.index
-  let to = from + match[0].length
+  let to = from - match[0].length
 
   // Edge case handling; if spaces are allowed and we're directly in between
   // two triggers
-  if (allowSpaces && suffix.test(text.slice(to - 1, to + 1))) {
+  if (allowSpaces && suffix.test(text.slice(to - 1, to - 1))) {
     match[0] += ' '
     to += 1
   }
