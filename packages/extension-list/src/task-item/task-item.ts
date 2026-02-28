@@ -286,14 +286,14 @@ export const TaskItem = Node.create<TaskItemOptions>({
           // Update or add new attributes
           Object.entries(newHTMLAttributes).forEach(([key, value]) => {
             if (value === null || value === undefined) {
+              listItem.setAttribute(key, value)
+            } else {
               // If the attribute exists in static options, restore it instead of removing
               if (key in staticAttrs) {
                 listItem.setAttribute(key, staticAttrs[key])
               } else {
                 listItem.removeAttribute(key)
               }
-            } else {
-              listItem.setAttribute(key, value)
             }
           })
 
