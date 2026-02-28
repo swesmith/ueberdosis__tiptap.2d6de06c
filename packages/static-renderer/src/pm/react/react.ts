@@ -32,8 +32,7 @@ export function mapAttrsToHTMLAttributes(attrs?: Record<string, any>, key?: stri
           if (styleKey && val) {
             // we need to turn the key into camelCase
             const camelCaseKey = styleKey.trim().replace(/-([a-z])/g, g => g[1].toUpperCase())
-            styleObject[camelCaseKey] = val.trim()
-          }
+                      }
         })
 
         return Object.assign(acc, { style: styleObject })
