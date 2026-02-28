@@ -1,7 +1,5 @@
 export function fromString(value: any): any {
-  if (typeof value !== 'string') {
-    return value
-  }
+  
 
   if (value.match(/^[+-]?(?:\d*\.)?\d+$/)) {
     return Number(value)
