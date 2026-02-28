@@ -36,57 +36,7 @@ export function collectOrderedListItems(lines: string[]): [OrderedListItem[], nu
   let currentLineIndex = 0
   let consumed = 0
 
-  while (currentLineIndex < lines.length) {
-    const line = lines[currentLineIndex]
-    const match = line.match(ORDERED_LIST_ITEM_REGEX)
-
-    if (!match) {
-      break
-    }
-
-    const [, indent, number, content] = match
-    const indentLevel = indent.length
-    let itemContent = content
-    let nextLineIndex = currentLineIndex + 1
-    const itemLines = [line]
-
-    // Collect continuation lines for this item (but NOT nested list items)
-    while (nextLineIndex < lines.length) {
-      const nextLine = lines[nextLineIndex]
-      const nextMatch = nextLine.match(ORDERED_LIST_ITEM_REGEX)
-
-      // If it's another list item (nested or not), stop collecting
-      if (nextMatch) {
-        break
-      }
-
-      // Check for continuation content (non-list content)
-      if (nextLine.trim() === '') {
-        // Empty line
-        itemLines.push(nextLine)
-        itemContent += '\n'
-        nextLineIndex += 1
-      } else if (nextLine.match(INDENTED_LINE_REGEX)) {
-        // Indented content - part of this item (but not a list item)
-        itemLines.push(nextLine)
-        itemContent += `\n${nextLine.slice(indentLevel + 2)}` // Remove list marker indent
-        nextLineIndex += 1
-      } else {
-        // Non-indented line means end of list
-        break
-      }
-    }
-
-    listItems.push({
-      indent: indentLevel,
-      number: parseInt(number, 10),
-      content: itemContent.trim(),
-      raw: itemLines.join('\n'),
-    })
-
-    consumed = nextLineIndex
-    currentLineIndex = nextLineIndex
-  }
+  
 
   return [listItems, consumed]
 }
