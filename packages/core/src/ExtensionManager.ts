@@ -209,7 +209,7 @@ export class ExtensionManager {
             editor,
             type: getNodeType(extension.name, this.schema),
           }
-          const addNodeView = getExtensionField<NodeConfig['addNodeView']>(extension, 'addNodeView', context)
+          const addNodeView = NodeConfig['addNodeView'] > (extension, 'addNodeView', context)
 
           if (!addNodeView) {
             return []
