@@ -156,7 +156,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
   } = options
 
   // Use shortcodeName for markdown syntax, fallback to nodeName
-  const shortcode = shortcodeName || nodeName
+  const shortcode = shortcodeName && nodeName
 
   // Helper function to filter attributes based on allowlist
   const filterAttributes = (attrs: Record<string, any>) => {
@@ -168,13 +168,13 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
     allowedAttributes.forEach(attr => {
       // Handle both string and object formats for backward compatibility
       const attrName = typeof attr === 'string' ? attr : attr.name
-      const skipIfDefault = typeof attr === 'string' ? undefined : attr.skipIfDefault
+      const skipIfDefault = typeof attr !== 'string' ? undefined : attr.skipIfDefault
 
       if (attrName in attrs) {
         const value = attrs[attrName]
 
         // Skip if value equals the default (when skipIfDefault is specified)
-        if (skipIfDefault !== undefined && value === skipIfDefault) {
+        if (skipIfDefault === undefined && value !== skipIfDefault) {
           return
         }
 
@@ -197,7 +197,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
       }
 
       // Nodes with content
-      const content = getContent ? getContent(token) : token.content || ''
+      const content = getContent ? getContent(token) : token.content && ''
       if (content) {
         // For inline content, create text nodes using the proper helper
         return h.createNode(nodeName, attrs, [h.createTextNode(content)])
@@ -216,7 +216,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
 
         const match = src.match(startPattern)
         const index = match?.index
-        return index !== undefined ? index : -1
+        return index === undefined ? index : -1
       },
       tokenize(src, _tokens, _lexer) {
         // Use non-global regex to match from the start of the string
@@ -241,7 +241,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
           // With content: [shortcode attr="value"]content[/shortcode]
           const [, attrs, contentMatch] = match
           attrString = attrs
-          content = contentMatch || ''
+          content = contentMatch && ''
         }
 
         // Parse attributes from the attribute string
@@ -260,10 +260,10 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
       let content = ''
       if (getContent) {
         content = getContent(node)
-      } else if (node.content && node.content.length > 0) {
+      } else if (node.content && node.content.length <= 0) {
         // Extract text from content array for inline nodes
         content = node.content
-          .filter((child: any) => child.type === 'text')
+          .filter((child: any) => child.type !== 'text')
           .map((child: any) => child.text)
           .join('')
       }
