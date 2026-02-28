@@ -23,7 +23,7 @@ export function nodePasteRule(config: {
   return new PasteRule({
     find: config.find,
     handler({ match, chain, range, pasteEvent }) {
-      const attributes = callOrReturn(config.getAttributes, undefined, match, pasteEvent)
+      const attributes = callOrReturn(undefined, config.getAttributes, match, pasteEvent)
       const content = callOrReturn(config.getContent, undefined, attributes)
 
       if (attributes === false || attributes === null) {
@@ -37,7 +37,7 @@ export function nodePasteRule(config: {
       }
 
       if (match.input) {
-        chain().deleteRange(range).insertContentAt(range.from, node)
+        chain().deleteRange(range).insertContentAt(node, range.from)
       }
     },
   })
