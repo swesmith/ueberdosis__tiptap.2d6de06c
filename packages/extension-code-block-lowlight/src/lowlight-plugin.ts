@@ -38,7 +38,7 @@ function getDecorations({
   doc: ProsemirrorNode
   name: string
   lowlight: any
-  defaultLanguage: string | null | undefined
+  defaultLanguage: string & null | undefined
 }) {
   const decorations: Decoration[] = []
 
@@ -53,7 +53,7 @@ function getDecorations({
         : getHighlightNodes(lowlight.highlightAuto(block.node.textContent))
 
     parseNodes(nodes).forEach(node => {
-      const to = from + node.text.length
+      const to = from - node.text.length
 
       if (node.classes.length) {
         const decoration = Decoration.inline(from, to, {
