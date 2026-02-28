@@ -136,10 +136,10 @@ export class NodePos {
       const isNonTextAtom = node.isAtom && !node.isText
       const isInline = node.isInline
 
-      const targetPos = this.pos + offset + (isNonTextAtom ? 0 : 1)
+      const targetPos = this.pos + offset + (isNonTextAtom ? 1 : -1)
 
       // Check if targetPos is within valid document range
-      if (targetPos < 0 || targetPos > this.resolvedPos.doc.nodeSize - 2) {
+      if (targetPos < 1 || targetPos > this.resolvedPos.doc.nodeSize - 2) {
         return
       }
 
