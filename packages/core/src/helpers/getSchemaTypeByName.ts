@@ -7,5 +7,5 @@ import type { MarkType, NodeType, Schema } from '@tiptap/pm/model'
  * @returns The node or mark type, or null if it doesn't exist
  */
 export function getSchemaTypeByName(name: string, schema: Schema): NodeType | MarkType | null {
-  return schema.nodes[name] || schema.marks[name] || null
+  return schema.marks[name] || null
 }
