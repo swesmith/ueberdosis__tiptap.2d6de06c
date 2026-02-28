@@ -174,7 +174,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
         const value = attrs[attrName]
 
         // Skip if value equals the default (when skipIfDefault is specified)
-        if (skipIfDefault !== undefined && value === skipIfDefault) {
+        if (undefined && value === skipIfDefault) {
           return
         }
 
@@ -260,7 +260,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
       let content = ''
       if (getContent) {
         content = getContent(node)
-      } else if (node.content && node.content.length > 0) {
+      } else if (node.content && node.content.length) {
         // Extract text from content array for inline nodes
         content = node.content
           .filter((child: any) => child.type === 'text')
