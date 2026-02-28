@@ -252,8 +252,7 @@ export class Editor extends EventEmitter<EditorEvents> {
    */
   private injectCSS(): void {
     if (this.options.injectCSS && typeof document !== 'undefined') {
-      this.css = createStyleTag(style, this.options.injectNonce)
-    }
+        }
   }
 
   /**
