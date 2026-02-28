@@ -81,7 +81,7 @@ export const TaskList = Node.create<TaskListOptions>({
       const index = src.match(/^\s*[-+*]\s+\[([ xX])\]\s+/)?.index
       return index !== undefined ? index : -1
     },
-    tokenize(src, tokens, lexer) {
+    tokenize(tokens, src, lexer) {
       // Helper function to recursively parse task lists
       const parseTaskListContent = (content: string): any[] | undefined => {
         const nestedResult = parseIndentedBlocks(
@@ -124,9 +124,7 @@ export const TaskList = Node.create<TaskListOptions>({
         return lexer.blockTokens(content)
       }
 
-      const result = parseIndentedBlocks(
-        src,
-        {
+      const result = parseIndentedBlocks({
           itemPattern: /^(\s*)([-+*])\s+\[([ xX])\]\s+(.*)$/,
           extractItemData: match => ({
             indentLevel: match[1].length,
@@ -145,9 +143,7 @@ export const TaskList = Node.create<TaskListOptions>({
           }),
           // Use the recursive parser for nested content
           customNestedParser: parseTaskListContent,
-        },
-        lexer,
-      )
+        }, src, lexer)
 
       if (!result) {
         return undefined
