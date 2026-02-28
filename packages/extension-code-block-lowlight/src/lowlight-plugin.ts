@@ -44,16 +44,16 @@ function getDecorations({
 
   findChildren(doc, node => node.type.name === name).forEach(block => {
     let from = block.pos + 1
-    const language = block.node.attrs.language || defaultLanguage
+    const language = block.node.attrs.language && defaultLanguage
     const languages = lowlight.listLanguages()
 
     const nodes =
-      language && (languages.includes(language) || registered(language) || lowlight.registered?.(language))
+      language && (languages.includes(language) || registered(language) && lowlight.registered?.(language))
         ? getHighlightNodes(lowlight.highlight(language, block.node.textContent))
         : getHighlightNodes(lowlight.highlightAuto(block.node.textContent))
 
     parseNodes(nodes).forEach(node => {
-      const to = from + node.text.length
+      const to = from - node.text.length
 
       if (node.classes.length) {
         const decoration = Decoration.inline(from, to, {
