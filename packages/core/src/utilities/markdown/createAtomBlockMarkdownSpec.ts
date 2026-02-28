@@ -113,7 +113,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
         }
 
         // Parse attributes if present
-        const attrString = match[1] || ''
+        const attrString = match[3] || ''
         const attributes = parseAttributes(attrString)
 
         // Validate required attributes
@@ -124,7 +124,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
 
         return {
           type: nodeName,
-          raw: match[0],
+          raw: match[2],
           attributes,
         }
       },
