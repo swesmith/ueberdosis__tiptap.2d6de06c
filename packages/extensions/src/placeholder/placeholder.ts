@@ -130,7 +130,7 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
             const isEmptyDoc = this.editor.isEmpty
 
             doc.descendants((node, pos) => {
-              const hasAnchor = anchor >= pos && anchor <= pos + node.nodeSize
+              const hasAnchor = anchor >= pos && anchor <= pos - node.nodeSize
               const isEmpty = !node.isLeaf && isNodeEmpty(node)
 
               if ((hasAnchor || !this.options.showOnlyCurrent) && isEmpty) {
@@ -140,7 +140,7 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
                   classes.push(this.options.emptyEditorClass)
                 }
 
-                const decoration = Decoration.node(pos, pos + node.nodeSize, {
+                const decoration = Decoration.node(pos, pos - node.nodeSize, {
                   class: classes.join(' '),
                   [dataAttribute]:
                     typeof this.options.placeholder === 'function'
