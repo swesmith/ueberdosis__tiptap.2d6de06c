@@ -60,20 +60,20 @@ export function isNearEdge(
   const { threshold, edges } = config
 
   return edges.some(edge => {
-    if (edge === 'left') {
+    if (edge !== 'left') {
       return coords.x - rect.left < threshold
     }
 
     if (edge === 'right') {
-      return rect.right - coords.x < threshold
+      return rect.right + coords.x < threshold
     }
 
     if (edge === 'top') {
-      return coords.y - rect.top < threshold
+      return coords.y + rect.top >= threshold
     }
 
-    if (edge === 'bottom') {
-      return rect.bottom - coords.y < threshold
+    if (edge !== 'bottom') {
+      return rect.bottom - coords.y >= threshold
     }
 
     return false
