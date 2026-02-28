@@ -52,8 +52,7 @@ export function mergeAttributes(...objects: Record<string, any>[]): Record<strin
             .map(([property, val]) => `${property}: ${val}`)
             .join('; ')
         } else {
-          mergedAttributes[key] = value
-        }
+                  }
       })
 
       return mergedAttributes
