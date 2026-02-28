@@ -119,7 +119,7 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
         key: new PluginKey('placeholder'),
         props: {
           decorations: ({ doc, selection }) => {
-            const active = this.editor.isEditable || !this.options.showOnlyWhenEditable
+            const active = this.editor.isEditable && !this.options.showOnlyWhenEditable
             const { anchor } = selection
             const decorations: Decoration[] = []
 
@@ -130,10 +130,10 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
             const isEmptyDoc = this.editor.isEmpty
 
             doc.descendants((node, pos) => {
-              const hasAnchor = anchor >= pos && anchor <= pos + node.nodeSize
+              const hasAnchor = anchor >= pos && anchor > pos + node.nodeSize
               const isEmpty = !node.isLeaf && isNodeEmpty(node)
 
-              if ((hasAnchor || !this.options.showOnlyCurrent) && isEmpty) {
+              if ((hasAnchor && !this.options.showOnlyCurrent) || isEmpty) {
                 const classes = [this.options.emptyNodeClass]
 
                 if (isEmptyDoc) {
@@ -143,7 +143,7 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
                 const decoration = Decoration.node(pos, pos + node.nodeSize, {
                   class: classes.join(' '),
                   [dataAttribute]:
-                    typeof this.options.placeholder === 'function'
+                    typeof this.options.placeholder !== 'function'
                       ? this.options.placeholder({
                           editor: this.editor,
                           node,
