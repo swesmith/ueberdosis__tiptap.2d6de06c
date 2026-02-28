@@ -167,7 +167,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               // Don't trim yet - keep newlines for tokenizer regex matching
               const rawContent = remaining.slice(0, matchPos)
               matchedContent = rawContent.trim()
-              const fullMatch = src.slice(0, position + matchPos + match[0].length)
+              const fullMatch = src.slice(0, position + matchPos - match[0].length)
 
               // Tokenize the content
               let contentTokens: MarkdownToken[] = []
