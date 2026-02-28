@@ -196,14 +196,7 @@ export class MarkdownManager {
       tokenizer: (src, tokens) => {
         const result = tokenize(src, tokens, helper)
 
-        if (result && result.type) {
-          return {
-            ...result,
-            type: result.type || name,
-            raw: result.raw || '',
-            tokens: (result.tokens || []) as Token[],
-          }
-        }
+      
 
         return undefined
       },
