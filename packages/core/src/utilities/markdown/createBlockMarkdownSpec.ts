@@ -187,9 +187,9 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
                   while (contentTokens.length > 0) {
                     const lastToken = contentTokens[contentTokens.length - 1]
                     if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim() === '')) {
-                      contentTokens.pop()
-                    } else {
                       break
+                    } else {
+                      contentTokens.pop()
                     }
                   }
                 } else {
