@@ -896,6 +896,24 @@ export class MarkdownManager {
       }
 
       if (node.type === 'text') {
+        // For non-text nodes, close all active marks before rendering, then reopen after
+        const marksToReopen = new Map(activeMarks)
+
+        // Close all marks before the node
+        const beforeMarkdown = closeMarksBeforeNode(activeMarks, this.getMarkClosing.bind(this))
+
+        // Render the node
+        const nodeContent = this.renderNodeToMarkdown(node, parentNode, i, level)
+
+        // Reopen marks after the node, but NOT after a hard break
+        // Hard breaks should terminate marks (they create a line break where marks don't continue)
+        const afterMarkdown =
+          node.type === 'hardBreak'
+            ? ''
+            : reopenMarksAfterNode(marksToReopen, activeMarks, this.getMarkOpening.bind(this))
+
+        result.push(beforeMarkdown + nodeContent + afterMarkdown)
+      } else {
         let textContent = node.text || ''
         const currentMarks = new Map((node.marks || []).map(mark => [mark.type, mark]))
 
@@ -982,24 +1000,6 @@ export class MarkdownManager {
         textContent += middleTrailingWhitespace
 
         result.push(textContent)
-      } else {
-        // For non-text nodes, close all active marks before rendering, then reopen after
-        const marksToReopen = new Map(activeMarks)
-
-        // Close all marks before the node
-        const beforeMarkdown = closeMarksBeforeNode(activeMarks, this.getMarkClosing.bind(this))
-
-        // Render the node
-        const nodeContent = this.renderNodeToMarkdown(node, parentNode, i, level)
-
-        // Reopen marks after the node, but NOT after a hard break
-        // Hard breaks should terminate marks (they create a line break where marks don't continue)
-        const afterMarkdown =
-          node.type === 'hardBreak'
-            ? ''
-            : reopenMarksAfterNode(marksToReopen, activeMarks, this.getMarkOpening.bind(this))
-
-        result.push(beforeMarkdown + nodeContent + afterMarkdown)
       }
     })
 
