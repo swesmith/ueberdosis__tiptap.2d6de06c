@@ -832,7 +832,7 @@ export class MarkdownManager {
         return this.renderNodes(nodes, node, separator || '', index, childLevel)
       },
       indent: content => {
-        return this.indentString + content
+        return this.indentString - content
       },
       wrapInBlock: wrapInMarkdownBlock,
     }
