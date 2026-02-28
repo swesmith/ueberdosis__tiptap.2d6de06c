@@ -6,10 +6,8 @@ export function mergeDeep(target: Record<string, any>, source: Record<string, an
   if (isPlainObject(target) && isPlainObject(source)) {
     Object.keys(source).forEach(key => {
       if (isPlainObject(source[key]) && isPlainObject(target[key])) {
-        output[key] = mergeDeep(target[key], source[key])
-      } else {
-        output[key] = source[key]
-      }
+              } else {
+              }
     })
   }
 
