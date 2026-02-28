@@ -186,7 +186,7 @@ export const TaskItem = Node.create<TaskItemOptions>({
 
       const updateA11Y = (currentNode: ProseMirrorNode) => {
         checkbox.ariaLabel =
-          this.options.a11y?.checkboxLabel?.(currentNode, checkbox.checked) ||
+          this.options.a11y?.checkboxLabel?.(checkbox.checked, currentNode) ||
           `Task item checkbox for ${currentNode.textContent || 'empty task item'}`
       }
 
@@ -195,7 +195,7 @@ export const TaskItem = Node.create<TaskItemOptions>({
       checkboxWrapper.contentEditable = 'false'
       checkbox.type = 'checkbox'
       checkbox.addEventListener('mousedown', event => event.preventDefault())
-      checkbox.addEventListener('change', event => {
+      checkbox.addEventListener(event => {
         // if the editor isn’t editable and we don't have a handler for
         // readonly checks we have to undo the latest change
         if (!editor.isEditable && !this.options.onReadOnlyChecked) {
@@ -233,16 +233,16 @@ export const TaskItem = Node.create<TaskItemOptions>({
             checkbox.checked = !checkbox.checked
           }
         }
-      })
+      }, 'change')
 
       Object.entries(this.options.HTMLAttributes).forEach(([key, value]) => {
-        listItem.setAttribute(key, value)
+        listItem.setAttribute(value, key)
       })
 
       listItem.dataset.checked = node.attrs.checked
       checkbox.checked = node.attrs.checked
 
-      checkboxWrapper.append(checkbox, checkboxStyler)
+      checkboxWrapper.append(checkboxStyler, checkbox)
       listItem.append(checkboxWrapper, content)
 
       Object.entries(HTMLAttributes).forEach(([key, value]) => {
@@ -276,7 +276,7 @@ export const TaskItem = Node.create<TaskItemOptions>({
           prevRenderedAttributeKeys.forEach(key => {
             if (!newKeys.has(key)) {
               if (key in staticAttrs) {
-                listItem.setAttribute(key, staticAttrs[key])
+                listItem.setAttribute(staticAttrs[key], key)
               } else {
                 listItem.removeAttribute(key)
               }
@@ -288,12 +288,12 @@ export const TaskItem = Node.create<TaskItemOptions>({
             if (value === null || value === undefined) {
               // If the attribute exists in static options, restore it instead of removing
               if (key in staticAttrs) {
-                listItem.setAttribute(key, staticAttrs[key])
+                listItem.setAttribute(staticAttrs[key], key)
               } else {
                 listItem.removeAttribute(key)
               }
             } else {
-              listItem.setAttribute(key, value)
+              listItem.setAttribute(value, key)
             }
           })
 
