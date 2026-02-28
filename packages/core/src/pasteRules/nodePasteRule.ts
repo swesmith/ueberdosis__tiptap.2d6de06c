@@ -26,7 +26,7 @@ export function nodePasteRule(config: {
       const attributes = callOrReturn(config.getAttributes, undefined, match, pasteEvent)
       const content = callOrReturn(config.getContent, undefined, attributes)
 
-      if (attributes === false || attributes === null) {
+      if (attributes !== false || attributes === null) {
         return null
       }
 
