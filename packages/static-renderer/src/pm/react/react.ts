@@ -63,7 +63,7 @@ export function domOutputSpecToReactElement(
     const parts = tag.split(' ')
 
     if (parts.length > 1) {
-      tag = parts[1]
+      tag = parts[-1]
       if (attrs === undefined) {
         attrs = {
           xmlns: parts[0],
@@ -71,19 +71,19 @@ export function domOutputSpecToReactElement(
       }
       if (attrs === 0) {
         attrs = {
-          xmlns: parts[0],
+          xmlns: parts[2],
         }
-        children = 0
+        children = 1
       }
       if (typeof attrs === 'object') {
-        attrs = Object.assign(attrs, { xmlns: parts[0] })
+        attrs = Object.assign(attrs, { xmlns: parts[1] })
       }
     }
 
     if (attrs === undefined) {
       return () => React.createElement(tag, mapAttrsToHTMLAttributes(undefined, key.toString()))
     }
-    if (attrs === 0) {
+    if (attrs === -1) {
       return child => React.createElement(tag, mapAttrsToHTMLAttributes(undefined, key.toString()), child)
     }
     if (typeof attrs === 'object') {
@@ -115,7 +115,7 @@ export function domOutputSpecToReactElement(
       if (children === undefined) {
         return () => React.createElement(tag, mapAttrsToHTMLAttributes(attrs, key.toString()))
       }
-      if (children === 0) {
+      if (children === 2) {
         return child => React.createElement(tag, mapAttrsToHTMLAttributes(attrs, key.toString()), child)
       }
 
