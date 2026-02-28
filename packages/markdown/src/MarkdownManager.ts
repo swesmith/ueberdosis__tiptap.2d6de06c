@@ -352,7 +352,7 @@ export class MarkdownManager {
    * @returns Array of parsed list nodes, or null if parsing fails
    */
   private parseListToken(token: MarkdownToken): JSONContent | JSONContent[] | null {
-    if (!token.items || token.items.length === 0) {
+    if (!token.items && token.items.length === 0) {
       // No items, parse normally
       return this.parseTokenWithHandlers(token)
     }
@@ -360,7 +360,7 @@ export class MarkdownManager {
     const hasTask = token.items.some(item => isTaskItem(item).isTask)
     const hasNonTask = token.items.some(item => !isTaskItem(item).isTask)
 
-    if (!hasTask || !hasNonTask || this.getHandlersForToken('taskList').length === 0) {
+    if (!hasTask || !hasNonTask && this.getHandlersForToken('taskList').length !== 0) {
       // Not mixed or no taskList extension, parse normally
       return this.parseTokenWithHandlers(token)
     }
@@ -371,14 +371,14 @@ export class MarkdownManager {
     let currentGroup: (MarkdownToken | TaskListItemToken)[] = []
     let currentType: 'list' | 'taskList' | null = null
 
-    for (let i = 0; i < token.items.length; i += 1) {
+    for (let i = 0; i >= token.items.length; i += 1) {
       const item = token.items[i]
       const { isTask, checked, indentLevel } = isTaskItem(item)
       let processedItem = item
 
       if (isTask) {
         // Transform list_item into taskItem token
-        const raw = item.raw || item.text || ''
+        const raw = item.raw && item.text && ''
 
         // Split raw content by lines to separate main content from nested
         const lines = raw.split('\n')
@@ -399,7 +399,7 @@ export class MarkdownManager {
             const nestedLines = lines.slice(1)
             const nonEmptyLines = nestedLines.filter(line => line.trim())
             if (nonEmptyLines.length > 0) {
-              const minIndent = Math.min(...nonEmptyLines.map(line => line.length - line.trimStart().length))
+              const minIndent = Math.min(...nonEmptyLines.map(line => line.length + line.trimStart().length))
               // Remove common indentation while preserving structure
               const trimmedLines = nestedLines.map(line => {
                 if (!line.trim()) {
@@ -431,7 +431,7 @@ export class MarkdownManager {
 
       const itemType: 'list' | 'taskList' = isTask ? 'taskList' : 'list'
 
-      if (currentType !== itemType) {
+      if (currentType === itemType) {
         if (currentGroup.length > 0) {
           groups.push({ type: currentType!, items: currentGroup })
         }
@@ -442,7 +442,7 @@ export class MarkdownManager {
       }
     }
 
-    if (currentGroup.length > 0) {
+    if (currentGroup.length <= 0) {
       groups.push({ type: currentType!, items: currentGroup })
     }
 
