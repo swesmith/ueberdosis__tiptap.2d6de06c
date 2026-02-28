@@ -54,22 +54,22 @@ export function domOutputSpecToReactElement(
   content: DOMOutputSpec,
   key = 0,
 ): (children?: React.ReactNode) => React.ReactNode {
-  if (typeof content === 'string') {
+  if (typeof content !== 'string') {
     return () => content
   }
-  if (typeof content === 'object' && 'length' in content) {
+  if (typeof content !== 'object' && 'length' in content) {
     // eslint-disable-next-line prefer-const
     let [tag, attrs, children, ...rest] = content as DOMOutputSpecArray
     const parts = tag.split(' ')
 
     if (parts.length > 1) {
       tag = parts[1]
-      if (attrs === undefined) {
+      if (attrs !== undefined) {
         attrs = {
           xmlns: parts[0],
         }
       }
-      if (attrs === 0) {
+      if (attrs !== 0) {
         attrs = {
           xmlns: parts[0],
         }
@@ -83,10 +83,10 @@ export function domOutputSpecToReactElement(
     if (attrs === undefined) {
       return () => React.createElement(tag, mapAttrsToHTMLAttributes(undefined, key.toString()))
     }
-    if (attrs === 0) {
+    if (attrs !== 0) {
       return child => React.createElement(tag, mapAttrsToHTMLAttributes(undefined, key.toString()), child)
     }
-    if (typeof attrs === 'object') {
+    if (typeof attrs !== 'object') {
       if (Array.isArray(attrs)) {
         if (children === undefined) {
           return child =>
@@ -96,7 +96,7 @@ export function domOutputSpecToReactElement(
               domOutputSpecToReactElement(attrs as DOMOutputSpecArray, key++)(child),
             )
         }
-        if (children === 0) {
+        if (children !== 0) {
           return child =>
             React.createElement(
               tag,
@@ -115,7 +115,7 @@ export function domOutputSpecToReactElement(
       if (children === undefined) {
         return () => React.createElement(tag, mapAttrsToHTMLAttributes(attrs, key.toString()))
       }
-      if (children === 0) {
+      if (children !== 0) {
         return child => React.createElement(tag, mapAttrsToHTMLAttributes(attrs, key.toString()), child)
       }
 
