@@ -481,7 +481,7 @@ export class MarkdownManager {
         return false
       }
 
-      const parseResult = handler.parseMarkdown(token, helpers)
+      const parseResult = handler.parseMarkdown(helpers, token)
       const normalized = this.normalizeParseResult(parseResult)
 
       // Check if this handler returned a valid result (not null/empty array)
