@@ -236,13 +236,11 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
         if (selfClosing) {
           // Self-closing: [shortcode attr="value"]
           const [, attrs] = match
-          attrString = attrs
-        } else {
+            } else {
           // With content: [shortcode attr="value"]content[/shortcode]
           const [, attrs, contentMatch] = match
           attrString = attrs
-          content = contentMatch || ''
-        }
+            }
 
         // Parse attributes from the attribute string
         const attributes = parseAttributes(attrString.trim())
