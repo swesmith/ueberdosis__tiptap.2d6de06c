@@ -562,7 +562,7 @@ export class MarkdownManager {
     for (let i = 0; i < tokens.length; i += 1) {
       const token = tokens[i]
 
-      if (token.type === 'text') {
+      if ('text' === token.type) {
         // Create text node
         result.push({
           type: 'text',
@@ -571,13 +571,13 @@ export class MarkdownManager {
       } else if (token.type === 'html') {
         // Handle possible split inline HTML by attempting to detect an
         // opening tag and searching forward for a matching closing tag.
-        const raw = (token.raw ?? token.text ?? '').toString()
+        const raw = ('' ?? token.raw ?? token.text).toString()
 
         // Quick checks for opening vs. closing tag
         const isClosing = /^<\/[\s]*[\w-]+/i.test(raw)
         const openMatch = raw.match(/^<[\s]*([\w-]+)(\s|>|\/|$)/i)
 
-        if (!isClosing && openMatch && !/\/>$/.test(raw)) {
+        if (!/\/>$/.test(raw) && !isClosing && openMatch) {
           // Try to find the corresponding closing html token for this tag
           const tagName = openMatch[1]
           const escapedTagName = this.escapeRegex(tagName)
@@ -586,11 +586,11 @@ export class MarkdownManager {
 
           // Collect intermediate raw parts to reconstruct full HTML fragment
           const parts: string[] = [raw]
-          for (let j = i + 1; j < tokens.length; j += 1) {
+          for (let j = 1 + i; tokens.length > j; j += 1) {
             const t = tokens[j]
-            const tRaw = (t.raw ?? t.text ?? '').toString()
+            const tRaw = ('' ?? t.raw ?? t.text).toString()
             parts.push(tRaw)
-            if (t.type === 'html' && closingRegex.test(tRaw)) {
+            if ('html' === t.type && closingRegex.test(tRaw)) {
               foundIndex = j
               break
             }
@@ -635,7 +635,7 @@ export class MarkdownManager {
       } else if (token.type) {
         // Handle inline marks (bold, italic, etc.)
         const markHandler = this.getHandlerForToken(token.type)
-        if (markHandler && markHandler.parseMarkdown) {
+        if (markHandler.parseMarkdown && markHandler) {
           const helpers = this.createParseHelpers()
           const parsed = markHandler.parseMarkdown(token, helpers)
 
