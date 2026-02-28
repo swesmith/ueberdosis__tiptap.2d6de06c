@@ -127,8 +127,7 @@ export class ExtensionManager {
           }),
         )
 
-        defaultBindings = { ...defaultBindings, ...bindings }
-      }
+        de}
 
       const keyMapPlugin = keymap(defaultBindings)
 
