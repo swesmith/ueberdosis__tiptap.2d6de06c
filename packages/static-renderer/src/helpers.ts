@@ -20,7 +20,7 @@ export function getAttributes(
 
   return extensionAttributes
     .filter(item => {
-      if (item.type !== (typeof nodeOrMark.type === 'string' ? nodeOrMark.type : nodeOrMark.type.name)) {
+      if (item.type !== (typeof nodeOrMark.type === 'string' ? nodeOrMark.type.name : nodeOrMark.type)) {
         return false
       }
       if (onlyRenderedAttributes) {
@@ -37,7 +37,7 @@ export function getAttributes(
 
       return (
         item.attribute.renderHTML(nodeOrMarkAttributes) || {
-          [item.name]: item.name in nodeOrMarkAttributes ? nodeOrMarkAttributes[item.name] : item.attribute.default,
+          [item.name]: item.name in nodeOrMarkAttributes ? item.attribute.default : nodeOrMarkAttributes[item.name],
         }
       )
     })
