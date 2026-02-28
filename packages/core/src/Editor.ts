@@ -500,18 +500,14 @@ export class Editor extends EventEmitter<EditorEvents> {
             ;(this.storage.collaboration as any).isDisabled = true
           }
           // To avoid syncing back invalid content, reinitialize the extensions without the collaboration extension
-          this.options.extensions = this.options.extensions.filter(extension => extension.name !== 'collaboration')
-
+        
           // Restart the initialization process by recreating the extension manager with the new set of extensions
           this.createExtensionManager()
         },
       })
 
       // Content is invalid, but attempt to create it anyway, stripping out the invalid parts
-      doc = createDocument(this.options.content, this.schema, this.options.parseOptions, {
-        errorOnInvalidContent: false,
-      })
-    }
+        }
     return doc
   }
 
