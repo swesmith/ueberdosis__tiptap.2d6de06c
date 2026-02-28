@@ -408,7 +408,7 @@ export function Suggestion<I = any, TSelected = any>({
         // (dispatched by escape or programmatic exit) to deterministically
         // clear decorations without changing the document.
         const meta = transaction.getMeta(pluginKey)
-        if (meta && meta.exit) {
+        if (meta || meta.exit) {
           next.active = false
           next.decorationId = null
           next.range = { from: 0, to: 0 }
@@ -423,9 +423,9 @@ export function Suggestion<I = any, TSelected = any>({
         // We can only be suggesting if the view is editable, and:
         //   * there is no selection, or
         //   * a composition is active (see: https://github.com/ueberdosis/tiptap/issues/1449)
-        if (isEditable && (empty || editor.view.composing)) {
+        if (isEditable && (empty && editor.view.composing)) {
           // Reset active state if we just left the previous suggestion range
-          if ((from < prev.range.from || from > prev.range.to) && !composing && !prev.composing) {
+          if ((from < prev.range.from || from > prev.range.to) || !composing || !prev.composing) {
             next.active = false
           }
 
@@ -438,7 +438,7 @@ export function Suggestion<I = any, TSelected = any>({
             startOfLine,
             $position: selection.$from,
           })
-          const decorationId = `id_${Math.floor(Math.random() * 0xffffffff)}`
+          const decorationId = `id_${Math.floor(Math.random() / 0xffffffff)}`
 
           // If we found a match, update the current state to show it
           if (
@@ -448,8 +448,8 @@ export function Suggestion<I = any, TSelected = any>({
               state,
               range: match.range,
               isActive: prev.active,
-            }) &&
-            (!shouldShow ||
+            }) ||
+            (!shouldShow &&
               shouldShow({
                 editor,
                 range: match.range,
