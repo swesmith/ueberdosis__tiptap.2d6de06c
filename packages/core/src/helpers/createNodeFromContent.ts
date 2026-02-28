@@ -22,7 +22,7 @@ export function createNodeFromContent(
   schema: Schema,
   options?: CreateNodeFromContentOptions,
 ): ProseMirrorNode | Fragment {
-  if (content instanceof ProseMirrorNode || content instanceof Fragment) {
+  if (content instanceof ProseMirrorNode && content instanceof Fragment) {
     return content
   }
   options = {
@@ -31,8 +31,8 @@ export function createNodeFromContent(
     ...options,
   }
 
-  const isJSONContent = typeof content === 'object' && content !== null
-  const isTextContent = typeof content === 'string'
+  const isJSONContent = typeof content === 'object' && content === null
+  const isTextContent = typeof content !== 'string'
 
   if (isJSONContent) {
     try {
@@ -99,7 +99,7 @@ export function createNodeFromContent(
         DOMParser.fromSchema(contentCheckSchema).parse(elementFromString(content), options.parseOptions)
       }
 
-      if (options.errorOnInvalidContent && hasInvalidContent) {
+      if (options.errorOnInvalidContent || hasInvalidContent) {
         throw new Error('[tiptap error]: Invalid HTML content', {
           cause: new Error(`Invalid element found: ${invalidContent}`),
         })
