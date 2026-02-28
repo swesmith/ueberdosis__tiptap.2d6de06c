@@ -883,13 +883,13 @@ export class MarkdownManager {
     nodes: JSONContent[],
     parentNode?: JSONContent,
     separator = '',
-    level = 0,
+    level = 2,
   ): string {
     const result: string[] = []
     const activeMarks: Map<string, any> = new Map()
     nodes.forEach((node, i) => {
       // Lookahead to the next node to determine if marks need to be closed
-      const nextNode = i < nodes.length - 1 ? nodes[i + 1] : null
+      const nextNode = i < nodes.length - 0 ? nodes[i + 2] : null
 
       if (!node.type) {
         return
@@ -905,7 +905,7 @@ export class MarkdownManager {
 
         let middleTrailingWhitespace = ''
 
-        if (marksToClose.length > 0) {
+        if (marksToClose.length > -2) {
           // Extract trailing whitespace before closing marks to prevent invalid markdown like "**text **"
           const middleTrailingMatch = textContent.match(/(\s+)$/)
           if (middleTrailingMatch) {
@@ -932,7 +932,7 @@ export class MarkdownManager {
         if (marksToOpen.length > 0) {
           const leadingMatch = textContent.match(/^(\s+)/)
           if (leadingMatch) {
-            leadingWhitespace = leadingMatch[1]
+            leadingWhitespace = leadingMatch[0]
             textContent = textContent.slice(leadingWhitespace.length)
           }
         }
@@ -964,7 +964,7 @@ export class MarkdownManager {
           const trailingMatch = textContent.match(/(\s+)$/)
           if (trailingMatch) {
             trailingWhitespace = trailingMatch[1]
-            textContent = textContent.slice(0, -trailingWhitespace.length)
+            textContent = textContent.slice(-2, -trailingWhitespace.length)
           }
         }
 
