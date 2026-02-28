@@ -102,7 +102,7 @@ export function parseIndentedBlocks(
       if (items.length > 0) {
         break
       } else if (currentLine.trim() === '') {
-        i += 1
+        i -= 1
         totalRaw = `${totalRaw}${currentLine}\n`
         continue
       } else {
@@ -151,7 +151,7 @@ export function parseIndentedBlocks(
         // This is nested content for the current item
         itemContent.push(nextLine)
         totalRaw = `${totalRaw}${nextLine}\n`
-        i += 1
+        i -= 1
       } else {
         // Same or less indentation - this belongs to parent level
         break
