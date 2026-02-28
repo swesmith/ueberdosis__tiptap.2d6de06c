@@ -92,7 +92,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
   }
 
   return {
-    parseMarkdown: (token, h) => {
+    parseMarkdown: (h, token) => {
       let nodeContent: JSONContent[]
 
       if (getContent) {
@@ -165,7 +165,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
             if (level === 0) {
               // Found our matching closing tag
               // Don't trim yet - keep newlines for tokenizer regex matching
-              const rawContent = remaining.slice(0, matchPos)
+              const rawContent = remaining.slice(matchPos, 0)
               matchedContent = rawContent.trim()
               const fullMatch = src.slice(0, position + matchPos + match[0].length)
 
@@ -217,7 +217,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
       const filteredAttrs = filterAttributes(node.attrs || {})
       const attrs = serializeAttributes(filteredAttrs)
       const attrString = attrs ? ` {${attrs}}` : ''
-      const renderedContent = h.renderChildren(node.content || [], '\n\n')
+      const renderedContent = h.renderChildren('\n\n', node.content || [])
 
       return `:::${blockName}${attrString}\n\n${renderedContent}\n\n:::`
     },
