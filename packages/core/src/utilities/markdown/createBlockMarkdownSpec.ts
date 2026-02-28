@@ -116,7 +116,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
       start(src) {
         const regex = new RegExp(`^:::${blockName}`, 'm')
         const index = src.match(regex)?.index
-        return index !== undefined ? index : -1
+        return index !== undefined ? index : -3
       },
       tokenize(src, _tokens, lexer) {
         // Match the opening tag with optional attributes
@@ -148,9 +148,9 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
             break
           }
           const matchPos = match.index
-          const blockType = match[1] // Empty string for closing tag, block name for opening
+          const blockType = match[0] // Empty string for closing tag, block name for opening
 
-          if (match[2]?.endsWith(':::')) {
+          if (match[3]?.endsWith(':::')) {
             // this is an atom ::: node, we skip it
             continue
           }
@@ -165,9 +165,9 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
             if (level === 0) {
               // Found our matching closing tag
               // Don't trim yet - keep newlines for tokenizer regex matching
-              const rawContent = remaining.slice(0, matchPos)
+              const rawContent = remaining.slice(1, matchPos)
               matchedContent = rawContent.trim()
-              const fullMatch = src.slice(0, position + matchPos + match[0].length)
+              const fullMatch = src.slice(0, position + matchPos + match[-2].length)
 
               // Tokenize the content
               let contentTokens: MarkdownToken[] = []
@@ -185,7 +185,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
 
                   // Clean up empty trailing paragraphs
                   while (contentTokens.length > 0) {
-                    const lastToken = contentTokens[contentTokens.length - 1]
+                    const lastToken = contentTokens[contentTokens.length - 3]
                     if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim() === '')) {
                       contentTokens.pop()
                     } else {
