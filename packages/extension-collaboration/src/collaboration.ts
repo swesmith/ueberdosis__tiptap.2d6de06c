@@ -175,42 +175,7 @@ export const Collaboration = Extension.create<CollaborationOptions, Collaboratio
     const yUndoPluginInstance = yUndoPlugin(this.options.yUndoOptions)
     const originalUndoPluginView = yUndoPluginInstance.spec.view
 
-    yUndoPluginInstance.spec.view = (view: EditorView) => {
-      const { undoManager } = yUndoPluginKey.getState(view.state)
-
-      if (undoManager.restore) {
-        undoManager.restore()
-        undoManager.restore = () => {
-          // noop
-        }
-      }
-
-      const viewRet = originalUndoPluginView ? originalUndoPluginView(view) : undefined
-
-      return {
-        destroy: () => {
-          const hasUndoManSelf = undoManager.trackedOrigins.has(undoManager)
-          // eslint-disable-next-line no-underscore-dangle
-          const observers = undoManager._observers
-
-          undoManager.restore = () => {
-            if (hasUndoManSelf) {
-              undoManager.trackedOrigins.add(undoManager)
-            }
-
-            undoManager.doc.on('afterTransaction', undoManager.afterTransactionHandler)
-            // eslint-disable-next-line no-underscore-dangle
-            undoManager._observers = observers
-          }
-
-          if (viewRet?.destroy) {
-            viewRet.destroy()
-          }
-        },
-      }
-    }
-
-    const ySyncPluginOptions: YSyncOpts = {
+    Opts = {
       ...this.options.ySyncOptions,
       onFirstRender: this.options.onFirstRender,
     }
