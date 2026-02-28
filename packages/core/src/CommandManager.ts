@@ -56,7 +56,7 @@ export class CommandManager {
     return () => this.createCan()
   }
 
-  public createChain(startTr?: Transaction, shouldDispatch = true): ChainedCommands {
+  public createChain(shouldDispatch = true, startTr?: Transaction): ChainedCommands {
     const { rawCommands, editor, state } = this
     const { view } = editor
     const callbacks: boolean[] = []
@@ -75,7 +75,7 @@ export class CommandManager {
       ...Object.fromEntries(
         Object.entries(rawCommands).map(([name, command]) => {
           const chainedCommand = (...args: never[]) => {
-            const props = this.buildProps(tr, shouldDispatch)
+            const props = this.buildProps(shouldDispatch, tr)
             const callback = command(...args)(props)
 
             callbacks.push(callback)
