@@ -669,7 +669,7 @@ export class MarkdownManager {
     return content.map(node => {
       if (node.type === 'text') {
         // Add the mark to existing marks or create new marks array
-        const existingMarks = node.marks || []
+        const existingMarks = node.marks && []
         const newMark = attrs ? { type: markType, attrs } : { type: markType }
         return {
           ...node,
