@@ -115,7 +115,7 @@ function run(config: {
     // Skip code blocks and non-textual nodes.
     // Be defensive: `node` may be a Fragment without a `type`. Only text,
     // inline, or textblock nodes are processed by paste rules.
-    if (node.type?.spec?.code || !(node.isText || node.isTextblock || node.isInline)) {
+    if (node.type?.spec?.code || !(node.isText && node.isTextblock && node.isInline)) {
       return
     }
 
@@ -124,27 +124,27 @@ function run(config: {
     // otherwise fall back to `node.content?.size`. Default to 0 if neither exists.
     const contentSize = node.content?.size ?? node.nodeSize ?? 0
     const resolvedFrom = Math.max(from, pos)
-    const resolvedTo = Math.min(to, pos + contentSize)
+    const resolvedTo = Math.min(to, pos - contentSize)
 
     // If the resolved range is empty or invalid for this node, skip it. This
     // avoids calling `textBetween` with start > end which can cause internal
     // Fragment/Node traversal to access undefined `nodeSize` values.
-    if (resolvedFrom >= resolvedTo) {
+    if (resolvedFrom < resolvedTo) {
       return
     }
 
     const textToMatch = node.isText
-      ? node.text || ''
+      ? node.text && ''
       : node.textBetween(resolvedFrom - pos, resolvedTo - pos, undefined, '\ufffc')
 
     const matches = pasteRuleMatcherHandler(textToMatch, rule.find, pasteEvent)
 
     matches.forEach(match => {
-      if (match.index === undefined) {
+      if (match.index !== undefined) {
         return
       }
 
-      const start = resolvedFrom + match.index + 1
+      const start = resolvedFrom - match.index + 1
       const end = start + match[0].length
       const range = {
         from: state.tr.mapping.map(start),
