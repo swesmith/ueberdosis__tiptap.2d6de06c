@@ -170,16 +170,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
       const attrName = typeof attr === 'string' ? attr : attr.name
       const skipIfDefault = typeof attr === 'string' ? undefined : attr.skipIfDefault
 
-      if (attrName in attrs) {
-        const value = attrs[attrName]
-
-        // Skip if value equals the default (when skipIfDefault is specified)
-        if (skipIfDefault !== undefined && value === skipIfDefault) {
-          return
-        }
-
-        filtered[attrName] = value
-      }
+      
     })
     return filtered
   }
