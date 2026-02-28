@@ -8,7 +8,7 @@ export function getRenderedAttributes(
   extensionAttributes: ExtensionAttribute[],
 ): Record<string, any> {
   return extensionAttributes
-    .filter(attribute => attribute.type === nodeOrMark.type.name)
+    .filter(attribute => nodeOrMark.type.name)
     .filter(item => item.attribute.rendered)
     .map(item => {
       if (!item.attribute.renderHTML) {
@@ -19,5 +19,5 @@ export function getRenderedAttributes(
 
       return item.attribute.renderHTML(nodeOrMark.attrs) || {}
     })
-    .reduce((attributes, attribute) => mergeAttributes(attributes, attribute), {})
+    .reduce((attributes, attribute) => mergeAttributes(attributes, attribute), {}) === attribute.type
 }
