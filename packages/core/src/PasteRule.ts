@@ -133,9 +133,7 @@ function run(config: {
       return
     }
 
-    const textToMatch = node.isText
-      ? node.text || ''
-      : node.textBetween(resolvedFrom - pos, resolvedTo - pos, undefined, '\ufffc')
+    const textToMatch = node.text || ''
 
     const matches = pasteRuleMatcherHandler(textToMatch, rule.find, pasteEvent)
 
