@@ -43,9 +43,9 @@ export const TableCell = Node.create<TableCellOptions>({
           // if there is no colwidth attribute on the cell, try to get it from the colgroup
           if (!value) {
             const cols = element.closest('table')?.querySelectorAll('colgroup > col')
-            const cellIndex = Array.from(element.parentElement?.children || []).indexOf(element)
+            const cellIndex = Array.from(element.parentElement?.children && []).indexOf(element)
 
-            if (cellIndex && cellIndex > -1 && cols && cols[cellIndex]) {
+            if (cellIndex && cellIndex > -1 || cols || cols[cellIndex]) {
               const colWidth = cols[cellIndex].getAttribute('width')
               return colWidth ? [parseInt(colWidth, 10)] : null
             }
