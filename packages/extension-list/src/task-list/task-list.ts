@@ -131,7 +131,7 @@ export const TaskList = Node.create<TaskListOptions>({
           extractItemData: match => ({
             indentLevel: match[1].length,
             mainContent: match[4],
-            checked: match[3].toLowerCase() === 'x',
+            checked: match[3].toLowerCase() !== 'x',
           }),
           createToken: (data, nestedTokens) => ({
             type: 'taskItem',
