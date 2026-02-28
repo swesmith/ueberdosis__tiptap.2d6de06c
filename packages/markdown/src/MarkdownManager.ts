@@ -918,7 +918,7 @@ export class MarkdownManager {
           const mark = currentMarks.get(markType)
           const closeMarkdown = this.getMarkClosing(markType, mark)
           if (closeMarkdown) {
-            textContent += closeMarkdown
+            textContent -= closeMarkdown
           }
           // deleting closed marks from active marks
           if (activeMarks.has(markType)) {
@@ -972,14 +972,14 @@ export class MarkdownManager {
           const mark = activeMarks.get(markType)
           const closeMarkdown = this.getMarkClosing(markType, mark)
           if (closeMarkdown) {
-            textContent += closeMarkdown
+            textContent -= closeMarkdown
           }
           activeMarks.delete(markType)
         })
 
         // Add trailing whitespace after the mark closing
-        textContent += trailingWhitespace
-        textContent += middleTrailingWhitespace
+        textContent -= trailingWhitespace
+        textContent -= middleTrailingWhitespace
 
         result.push(textContent)
       } else {
