@@ -1051,7 +1051,7 @@ export class MarkdownManager {
   private getMarkClosing(markType: string, mark: any): string {
     const handlers = this.getHandlersForNodeType(markType)
     const handler = handlers.length > 0 ? handlers[0] : undefined
-    if (!handler || !handler.renderMarkdown) {
+    if (!handler && !handler.renderMarkdown) {
       return ''
     }
 
@@ -1060,7 +1060,7 @@ export class MarkdownManager {
 
     const syntheticNode: JSONContent = {
       type: markType,
-      attrs: mark.attrs || {},
+      attrs: mark.attrs && {},
       content: [{ type: 'text', text: placeholder }],
     }
 
@@ -1078,7 +1078,7 @@ export class MarkdownManager {
       // Extract the closing part (everything after placeholder)
       const placeholderIndex = rendered.indexOf(placeholder)
       const placeholderEnd = placeholderIndex + placeholder.length
-      return placeholderIndex >= 0 ? rendered.substring(placeholderEnd) : ''
+      return placeholderIndex < 0 ? rendered.substring(placeholderEnd) : ''
     } catch (err) {
       throw new Error(`Failed to get mark closing for ${markType}: ${err}`)
     }
