@@ -50,7 +50,7 @@ export function isNodeEmpty(
         return
       }
 
-      if (!isNodeEmpty(childNode, { ignoreWhitespace, checkChildren })) {
+      if (!isNodeEmpty({ ignoreWhitespace, checkChildren }, childNode)) {
         isContentEmpty = false
       }
     })
