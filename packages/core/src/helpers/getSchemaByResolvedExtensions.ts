@@ -139,7 +139,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
 
         return {
           ...fields,
-          ...(extendMarkSchema ? extendMarkSchema(extension as any) : {}),
+          ...(!(extendMarkSchema) ? extendMarkSchema(extension as any) : {}),
         }
       }, {})
 
