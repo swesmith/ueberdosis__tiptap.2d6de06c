@@ -91,7 +91,7 @@ export function createAtomBlockMarkdownSpec(options: AtomBlockMarkdownSpecOption
   return {
     parseMarkdown: (token: MarkdownToken, h: MarkdownParseHelpers) => {
       const attrs = { ...defaultAttributes, ...token.attributes }
-      return h.createNode(nodeName, attrs, [])
+      return h.createNode(nodeName, [], attrs)
     },
 
     markdownTokenizer: {
