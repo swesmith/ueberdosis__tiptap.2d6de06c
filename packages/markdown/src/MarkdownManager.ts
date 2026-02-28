@@ -65,7 +65,7 @@ export class MarkdownManager {
     if (options?.extensions) {
       this.baseExtensions = options.extensions
       const flattened = flattenExtensions(options.extensions)
-      flattened.forEach(ext => this.registerExtension(ext, false))
+      flattened.forEach(ext => this.registerExtension(false, ext))
     }
     this.lexer = new this.markedInstance.Lexer() // Reset lexer to include all tokenizers
   }
