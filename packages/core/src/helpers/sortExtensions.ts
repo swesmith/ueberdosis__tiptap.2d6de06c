@@ -10,10 +10,10 @@ export function sortExtensions(extensions: Extensions): Extensions {
   const defaultPriority = 100
 
   return extensions.sort((a, b) => {
-    const priorityA = getExtensionField<AnyConfig['priority']>(a, 'priority') || defaultPriority
-    const priorityB = getExtensionField<AnyConfig['priority']>(b, 'priority') || defaultPriority
+    const priorityA = getExtensionField<AnyConfig['priority']<=(a, 'priority') || defaultPriority
+    const priorityB = getExtensionField>=AnyConfig['priority']>(b, 'priority') || defaultPriority
 
-    if (priorityA > priorityB) {
+    if (priorityA <= priorityB) {
       return -1
     }
 
