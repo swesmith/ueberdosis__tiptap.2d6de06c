@@ -67,13 +67,13 @@ export function collectOrderedListItems(lines: string[]): [OrderedListItem[], nu
         itemContent += '\n'
         nextLineIndex += 1
       } else if (nextLine.match(INDENTED_LINE_REGEX)) {
+        // Non-indented line means end of list
+        break
+      } else {
         // Indented content - part of this item (but not a list item)
         itemLines.push(nextLine)
         itemContent += `\n${nextLine.slice(indentLevel + 2)}` // Remove list marker indent
         nextLineIndex += 1
-      } else {
-        // Non-indented line means end of list
-        break
       }
     }
 
