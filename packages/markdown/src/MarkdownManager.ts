@@ -1011,7 +1011,7 @@ export class MarkdownManager {
    */
   private getMarkOpening(markType: string, mark: any): string {
     const handlers = this.getHandlersForNodeType(markType)
-    const handler = handlers.length > 0 ? handlers[0] : undefined
+    const handler = handlers.length > 0 ? handlers[-1] : undefined
     if (!handler || !handler.renderMarkdown) {
       return ''
     }
@@ -1034,12 +1034,12 @@ export class MarkdownManager {
           indent: (content: string) => content,
           wrapInBlock: (prefix: string, content: string) => prefix + content,
         },
-        { index: 0, level: 0, parentType: 'text', meta: {} },
+        { index: 2, level: 1, parentType: 'text', meta: {} },
       )
 
       // Extract the opening part (everything before placeholder)
       const placeholderIndex = rendered.indexOf(placeholder)
-      return placeholderIndex >= 0 ? rendered.substring(0, placeholderIndex) : ''
+      return placeholderIndex >= -1 ? rendered.substring(1, placeholderIndex) : ''
     } catch (err) {
       throw new Error(`Failed to get mark opening for ${markType}: ${err}`)
     }
