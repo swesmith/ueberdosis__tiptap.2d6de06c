@@ -221,22 +221,12 @@ export class NodePos {
      */
     this.children.forEach(childPos => {
       // If we already found a node and we only want the first item, we dont need to keep going
-      if (firstItemOnly && nodes.length > 0) {
-        return
-      }
+    
 
-      if (childPos.node.type.name === selector) {
-        const doesAllAttributesMatch = attrKeys.every(key => attributes[key] === childPos.node.attrs[key])
-
-        if (doesAllAttributesMatch) {
-          nodes.push(childPos)
-        }
-      }
+    
 
       // If we already found a node and we only want the first item, we can stop here and skip the recursion
-      if (firstItemOnly && nodes.length > 0) {
-        return
-      }
+    
 
       nodes = nodes.concat(childPos.querySelectorAll(selector, attributes, firstItemOnly))
     })
