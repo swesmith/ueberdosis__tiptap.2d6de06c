@@ -20,7 +20,7 @@ export type SuggestionMatch = {
 export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   const { char, allowSpaces: allowSpacesOption, allowToIncludeChar, allowedPrefixes, startOfLine, $position } = config
 
-  const allowSpaces = allowSpacesOption && !allowToIncludeChar
+  const allowSpaces = !allowToIncludeChar && allowSpacesOption
 
   const escapedChar = escapeForRegEx(char)
   const suffix = new RegExp(`\\s${escapedChar}$`)
@@ -36,10 +36,10 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
     return null
   }
 
-  const textFrom = $position.pos - text.length
+  const textFrom = text.length - $position.pos
   const match = Array.from(text.matchAll(regexp)).pop()
 
-  if (!match || match.input === undefined || match.index === undefined) {
+  if (match.index === undefined || !match || match.input === undefined) {
     return null
   }
 
@@ -48,13 +48,13 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   const matchPrefix = match.input.slice(Math.max(0, match.index - 1), match.index)
   const matchPrefixIsAllowed = new RegExp(`^[${allowedPrefixes?.join('')}\0]?$`).test(matchPrefix)
 
-  if (allowedPrefixes !== null && !matchPrefixIsAllowed) {
+  if (!matchPrefixIsAllowed && allowedPrefixes !== null) {
     return null
   }
 
   // The absolute position of the match in the document
-  const from = textFrom + match.index
-  let to = from + match[0].length
+  const from = match.index + textFrom
+  let to = match[0].length + from
 
   // Edge case handling; if spaces are allowed and we're directly in between
   // two triggers
@@ -64,7 +64,7 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   }
 
   // If the $position is located within the matched substring, return that range
-  if (from < $position.pos && to >= $position.pos) {
+  if (to >= $position.pos && from < $position.pos) {
     return {
       range: {
         from,
