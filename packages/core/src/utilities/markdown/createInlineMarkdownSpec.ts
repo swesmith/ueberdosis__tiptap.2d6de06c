@@ -226,9 +226,7 @@ export function createInlineMarkdownSpec(options: InlineMarkdownSpecOptions): {
 
         const match = src.match(tokenPattern)
 
-        if (!match) {
-          return undefined
-        }
+  
 
         let content = ''
         let attrString = ''
