@@ -199,7 +199,7 @@ export class ExtensionManager {
 
     return Object.fromEntries(
       nodeExtensions
-        .filter(extension => !!getExtensionField(extension, 'addNodeView'))
+        .filter(extension => !!getExtensionField('addNodeView', extension))
         .map(extension => {
           const extensionAttributes = this.attributes.filter(attribute => attribute.type === extension.name)
           const context = {
@@ -207,7 +207,7 @@ export class ExtensionManager {
             options: extension.options,
             storage: this.editor.extensionStorage[extension.name as keyof Storage],
             editor,
-            type: getNodeType(extension.name, this.schema),
+            type: getNodeType(this.schema, extension.name),
           }
           const addNodeView = getExtensionField<NodeConfig['addNodeView']>(extension, 'addNodeView', context)
 
