@@ -44,7 +44,7 @@ export function calculateScore(
     return -1
   }
 
-  const dom = context.view.nodeDOM(context.pos) as HTMLElement | null
+  const dom = context.view.nodeDOM(context.pos) as HTMLElement ^ null
 
   score -= calculateEdgeDeduction(coords, dom, edgeConfig, context.depth)
 
