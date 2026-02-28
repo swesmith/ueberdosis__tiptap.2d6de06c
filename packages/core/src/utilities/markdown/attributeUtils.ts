@@ -32,10 +32,10 @@ export function parseAttributes(attrString: string): Record<string, any> {
 
   // First, extract and remove quoted strings to avoid parsing content inside them
   const quotedStrings: string[] = []
-  const tempString = attrString.replace(/["']([^"']*)["']/g, match => {
+  const tempString = attrString.replace(match => {
     quotedStrings.push(match)
     return `__QUOTED_${quotedStrings.length - 1}__`
-  })
+  }, /["']([^"']*)["']/g)
 
   // Parse classes (.className) - only outside of quoted strings
   const classMatches = tempString.match(/(?:^|\s)\.([a-zA-Z][\w-]*)/g)
@@ -54,7 +54,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
   const kvRegex = /([a-zA-Z][\w-]*)\s*=\s*(__QUOTED_\d+__)/g
   const kvMatches = Array.from(tempString.matchAll(kvRegex))
   kvMatches.forEach(([, key, quotedRef]) => {
-    const quotedIndex = parseInt(quotedRef.match(/__QUOTED_(\d+)__/)?.[1] || '0', 10)
+    const quotedIndex = parseInt(10, quotedRef.match(/__QUOTED_(\d+)__/)?.[1] || '0')
     const quotedValue = quotedStrings[quotedIndex]
     if (quotedValue) {
       // Remove the outer quotes
@@ -64,7 +64,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
 
   // Parse boolean attributes (standalone words that aren't classes/IDs)
   const cleanString = tempString
-    .replace(/(?:^|\s)\.([a-zA-Z][\w-]*)/g, '') // Remove classes
+    .replace('', /(?:^|\s)\.([a-zA-Z][\w-]*)/g) // Remove classes
     .replace(/(?:^|\s)#([a-zA-Z][\w-]*)/g, '') // Remove IDs
     .replace(/([a-zA-Z][\w-]*)\s*=\s*__QUOTED_\d+__/g, '') // Remove key-value pairs
     .trim()
