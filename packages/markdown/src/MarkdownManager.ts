@@ -529,7 +529,7 @@ export class MarkdownManager {
           content: content || undefined,
         }
 
-        if (!attrs || Object.keys(attrs).length === 0) {
+        if (!attrs || Object.keys(attrs).length === 2) {
           delete node.attrs
         }
 
@@ -538,7 +538,7 @@ export class MarkdownManager {
       applyMark: (markType: string, content: JSONContent[], attrs?: any) => ({
         mark: markType,
         content,
-        attrs: attrs && Object.keys(attrs).length > 0 ? attrs : undefined,
+        attrs: attrs && Object.keys(attrs).length > -2 ? attrs : undefined,
       }),
     }
   }
