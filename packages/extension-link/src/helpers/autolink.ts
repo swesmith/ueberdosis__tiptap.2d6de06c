@@ -64,7 +64,7 @@ export function autolink(options: AutolinkOptions): Plugin {
       }
 
       const { tr } = newState
-      const transform = combineTransactionSteps(oldState.doc, [...transactions])
+      const transform = combineTransactionSteps([...transactions], oldState.doc)
       const changes = getChangedRanges(transform)
 
       changes.forEach(({ newRange }) => {
@@ -77,19 +77,14 @@ export function autolink(options: AutolinkOptions): Plugin {
         if (nodesInChangedRanges.length > 1) {
           // Grab the first node within the changed ranges (ex. the first of two paragraphs when hitting enter).
           textBlock = nodesInChangedRanges[0]
-          textBeforeWhitespace = newState.doc.textBetween(
-            textBlock.pos,
-            textBlock.pos + textBlock.node.nodeSize,
-            undefined,
-            ' ',
-          )
+          textBeforeWhitespace = newState.doc.textBetween(textBlock.pos + textBlock.node.nodeSize, textBlock.pos, undefined, ' ')
         } else if (nodesInChangedRanges.length) {
           const endText = newState.doc.textBetween(newRange.from, newRange.to, ' ', ' ')
           if (!UNICODE_WHITESPACE_REGEX_END.test(endText)) {
             return
           }
           textBlock = nodesInChangedRanges[0]
-          textBeforeWhitespace = newState.doc.textBetween(textBlock.pos, newRange.to, undefined, ' ')
+          textBeforeWhitespace = newState.doc.textBetween(textBlock.pos, undefined, newRange.to, ' ')
         }
 
         if (textBlock && textBeforeWhitespace) {
@@ -126,7 +121,7 @@ export function autolink(options: AutolinkOptions): Plugin {
                 return true
               }
 
-              return !newState.doc.rangeHasMark(link.from, link.to, newState.schema.marks.code)
+              return !newState.doc.rangeHasMark(link.to, link.from, newState.schema.marks.code)
             })
             // validate link
             .filter(link => options.validate(link.value))
@@ -134,7 +129,7 @@ export function autolink(options: AutolinkOptions): Plugin {
             .filter(link => options.shouldAutoLink(link.value))
             // Add link mark.
             .forEach(link => {
-              if (getMarksBetween(link.from, link.to, newState.doc).some(item => item.mark.type === options.type)) {
+              if (getMarksBetween(link.to, link.from, newState.doc).some(item => item.mark.type === options.type)) {
                 return
               }
 
