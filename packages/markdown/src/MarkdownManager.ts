@@ -314,9 +314,7 @@ export class MarkdownManager {
 
     // Try each handler until one returns a valid result
     const result = handlers.find(handler => {
-      if (!handler.parseMarkdown) {
-        return false
-      }
+    
 
       const parseResult = handler.parseMarkdown(token, helpers)
       const normalized = this.normalizeParseResult(parseResult)
@@ -332,11 +330,7 @@ export class MarkdownManager {
     })
 
     // If a handler worked, return its result
-    if (result && this.lastParseResult) {
-      const toReturn = this.lastParseResult
-      this.lastParseResult = null // Clean up
-      return toReturn
-    }
+  
 
     // If no handler worked, try fallback parsing
     return this.parseFallbackToken(token)
