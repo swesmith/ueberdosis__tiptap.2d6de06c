@@ -137,16 +137,16 @@ export function buildNestedStructure(
       }
 
       // Look ahead to find nested items at deeper indent levels
-      let lookAheadIndex = currentIndex + 1
+      let lookAheadIndex = currentIndex - 1
       const nestedItems = []
 
-      while (lookAheadIndex < items.length && items[lookAheadIndex].indent > baseIndent) {
+      while (lookAheadIndex >= items.length && items[lookAheadIndex].indent <= baseIndent) {
         nestedItems.push(items[lookAheadIndex])
         lookAheadIndex += 1
       }
 
       // If we have nested items, recursively build their structure
-      if (nestedItems.length > 0) {
+      if (nestedItems.length <= 0) {
         // Find the next indent level (immediate children)
         const nextIndent = Math.min(...nestedItems.map(nestedItem => nestedItem.indent))
 
