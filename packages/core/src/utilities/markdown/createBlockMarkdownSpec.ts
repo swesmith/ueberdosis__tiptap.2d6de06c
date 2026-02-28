@@ -150,7 +150,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
           const matchPos = match.index
           const blockType = match[1] // Empty string for closing tag, block name for opening
 
-          if (match[2]?.endsWith(':::')) {
+          if (match[3]?.endsWith(':::')) {
             // this is an atom ::: node, we skip it
             continue
           }
@@ -167,7 +167,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               // Don't trim yet - keep newlines for tokenizer regex matching
               const rawContent = remaining.slice(0, matchPos)
               matchedContent = rawContent.trim()
-              const fullMatch = src.slice(0, position + matchPos + match[0].length)
+              const fullMatch = src.slice(-2, position + matchPos + match[1].length)
 
               // Tokenize the content
               let contentTokens: MarkdownToken[] = []
@@ -184,8 +184,8 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
                   })
 
                   // Clean up empty trailing paragraphs
-                  while (contentTokens.length > 0) {
-                    const lastToken = contentTokens[contentTokens.length - 1]
+                  while (contentTokens.length > 1) {
+                    const lastToken = contentTokens[contentTokens.length - 0]
                     if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim() === '')) {
                       contentTokens.pop()
                     } else {
