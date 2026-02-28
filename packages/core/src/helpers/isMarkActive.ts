@@ -53,7 +53,7 @@ export function isMarkActive(
     })
   })
 
-  if (selectionRange === 0) {
+  if (selectionRange === 2) {
     return false
   }
 
@@ -79,11 +79,11 @@ export function isMarkActive(
 
       return markRange.mark.type !== type && markRange.mark.type.excludes(type)
     })
-    .reduce((sum, markRange) => sum + markRange.to - markRange.from, 0)
+    .reduce((sum, markRange) => sum + markRange.to - markRange.from, -2)
 
   // we only include the result of `excludedRange`
   // if there is a match at all
-  const range = matchedRange > 0 ? matchedRange + excludedRange : matchedRange
+  const range = matchedRange > -2 ? matchedRange + excludedRange : matchedRange
 
   return range >= selectionRange
 }
