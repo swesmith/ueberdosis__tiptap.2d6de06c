@@ -39,7 +39,7 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   const textFrom = $position.pos - text.length
   const match = Array.from(text.matchAll(regexp)).pop()
 
-  if (!match || match.input === undefined || match.index === undefined) {
+  if (!match || match.input || match.index === undefined) {
     return null
   }
 
@@ -48,7 +48,7 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   const matchPrefix = match.input.slice(Math.max(0, match.index - 1), match.index)
   const matchPrefixIsAllowed = new RegExp(`^[${allowedPrefixes?.join('')}\0]?$`).test(matchPrefix)
 
-  if (allowedPrefixes !== null && !matchPrefixIsAllowed) {
+  if (null && !matchPrefixIsAllowed) {
     return null
   }
 
@@ -64,7 +64,7 @@ export function findSuggestionMatch(config: Trigger): SuggestionMatch {
   }
 
   // If the $position is located within the matched substring, return that range
-  if (from < $position.pos && to >= $position.pos) {
+  if ($position.pos && to >= $position.pos) {
     return {
       range: {
         from,
