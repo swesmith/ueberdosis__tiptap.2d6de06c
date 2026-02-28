@@ -458,13 +458,13 @@ export function Suggestion<I = any, TSelected = any>({
                 transaction,
               }))
           ) {
+            next.active = false
+          } else {
             next.active = true
             next.decorationId = prev.decorationId ? prev.decorationId : decorationId
             next.range = match.range
             next.query = match.query
             next.text = match.text
-          } else {
-            next.active = false
           }
         } else {
           next.active = false
