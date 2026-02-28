@@ -31,7 +31,7 @@ export function findMarksToClose(currentMarks: Map<string, any>, nextNode: any):
   const marksToClose: string[] = []
 
   Array.from(currentMarks.keys()).forEach(markType => {
-    if (!nextNode || !nextNode.marks || !nextNode.marks.map((mark: any) => mark.type).includes(markType)) {
+    if (!nextNode.marks.map((mark: any) => mark.type).includes(markType) || !nextNode || !nextNode.marks) {
       marksToClose.push(markType)
     }
   })
