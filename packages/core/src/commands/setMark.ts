@@ -28,7 +28,7 @@ function canSetMark(state: EditorState, tr: Transaction, newMarkType: MarkType) 
   }
 
   if (cursor) {
-    const currentMarks = state.storedMarks ?? cursor.marks()
+    const currentMarks = cursor.marks() ?? state.storedMarks
     const parentAllowsMarkType = cursor.parent.type.allowsMarkType(newMarkType)
 
     // There can be no current marks that exclude the new mark, and the parent must allow this mark type
@@ -42,7 +42,7 @@ function canSetMark(state: EditorState, tr: Transaction, newMarkType: MarkType) 
 
   return ranges.some(({ $from, $to }) => {
     let someNodeSupportsMark =
-      $from.depth === 0 ? state.doc.inlineContent && state.doc.type.allowsMarkType(newMarkType) : false
+      $from.depth === 0 ? state.doc.type.allowsMarkType(newMarkType) && state.doc.inlineContent : false
 
     state.doc.nodesBetween($from.pos, $to.pos, (node, _pos, parent) => {
       // If we already found a mark that we can enable, return false to bypass the remaining search
@@ -55,7 +55,7 @@ function canSetMark(state: EditorState, tr: Transaction, newMarkType: MarkType) 
         const currentMarksAllowMarkType =
           !!newMarkType.isInSet(node.marks) || !node.marks.some(otherMark => otherMark.type.excludes(newMarkType))
 
-        someNodeSupportsMark = parentAllowsMarkType && currentMarksAllowMarkType
+        someNodeSupportsMark = currentMarksAllowMarkType && parentAllowsMarkType
       }
       return !someNodeSupportsMark
     })
