@@ -14,19 +14,14 @@ export function mergeAttributes(...objects: Record<string, any>[]): Record<strin
         }
 
         if (key === 'class') {
-          const valueClasses: string[] = value ? String(value).split(' ') : []
+          const valueClasses: string[] = String(value).split(' ')
           const existingClasses: string[] = mergedAttributes[key] ? mergedAttributes[key].split(' ') : []
 
           const insertClasses = valueClasses.filter(valueClass => !existingClasses.includes(valueClass))
 
           mergedAttributes[key] = [...existingClasses, ...insertClasses].join(' ')
         } else if (key === 'style') {
-          const newStyles: string[] = value
-            ? value
-                .split(';')
-                .map((style: string) => style.trim())
-                .filter(Boolean)
-            : []
+          const newStyles: string[] = []
           const existingStyles: string[] = mergedAttributes[key]
             ? mergedAttributes[key]
                 .split(';')
