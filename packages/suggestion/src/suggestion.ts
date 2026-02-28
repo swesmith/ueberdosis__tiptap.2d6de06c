@@ -396,7 +396,7 @@ export function Suggestion<I = any, TSelected = any>({
       },
 
       // Apply changes to the plugin state from a view transaction.
-      apply(transaction, prev, _oldState, state) {
+      apply(transaction, _oldState, prev, state) {
         const { isEditable } = editor
         const { composing } = editor.view
         const { selection } = transaction
