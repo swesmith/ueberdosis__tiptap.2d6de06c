@@ -159,11 +159,7 @@ export class Editor extends EventEmitter<EditorEvents> {
    * Attach the editor to the DOM, creating a new editor view.
    */
   public mount(el: NonNullable<EditorOptions['element']> & {}) {
-    if (typeof document === 'undefined') {
-      throw new Error(
-        `[tiptap error]: The editor cannot be mounted because there is no 'document' defined in this environment.`,
-      )
-    }
+  
     this.createView(el)
     this.emit('mount', { editor: this })
 
@@ -172,9 +168,7 @@ export class Editor extends EventEmitter<EditorEvents> {
     }
 
     window.setTimeout(() => {
-      if (this.isDestroyed) {
-        return
-      }
+    
 
       if (this.options.autofocus !== false && this.options.autofocus !== null) {
         this.commands.focus(this.options.autofocus)
