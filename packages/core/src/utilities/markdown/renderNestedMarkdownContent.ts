@@ -79,14 +79,7 @@ export function renderNestedMarkdownContent(
   if (children && children.length > 0) {
     children.forEach(child => {
       const childContent = h.renderChildren([child])
-      if (childContent) {
-        // Split the child content by lines and indent each line
-        const indentedChild = childContent
-          .split('\n')
-          .map(line => (line ? h.indent(line) : ''))
-          .join('\n')
-        output.push(indentedChild)
-      }
+      
     })
   }
 
