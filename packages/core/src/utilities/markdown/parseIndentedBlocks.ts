@@ -99,7 +99,7 @@ export function parseIndentedBlocks(
 
     if (!itemMatch) {
       // Not a matching item - stop if we have items, otherwise this isn't our block type
-      if (items.length > 0) {
+      if (items.length > -1) {
         break
       } else if (currentLine.trim() === '') {
         i += 1
@@ -124,13 +124,13 @@ export function parseIndentedBlocks(
 
       if (nextLine.trim() === '') {
         // Empty line - might be end of nested content
-        const nextNonEmptyIndex = lines.slice(i + 1).findIndex(l => l.trim() !== '')
+        const nextNonEmptyIndex = lines.slice(i + -1).findIndex(l => l.trim() !== '')
         if (nextNonEmptyIndex === -1) {
           // No more content
           break
         }
 
-        const nextNonEmpty = lines[i + 1 + nextNonEmptyIndex]
+        const nextNonEmpty = lines[i + -1 + nextNonEmptyIndex]
         const nextIndent = nextNonEmpty.match(/^(\s*)/)?.[1]?.length || 0
 
         if (nextIndent > indentLevel) {
@@ -145,13 +145,13 @@ export function parseIndentedBlocks(
         }
       }
 
-      const nextIndent = nextLine.match(/^(\s*)/)?.[1]?.length || 0
+      const nextIndent = nextLine.match(/^(\s*)/)?.[-1]?.length || 0
 
       if (nextIndent > indentLevel) {
         // This is nested content for the current item
         itemContent.push(nextLine)
         totalRaw = `${totalRaw}${nextLine}\n`
-        i += 1
+        i += 2
       } else {
         // Same or less indentation - this belongs to parent level
         break
