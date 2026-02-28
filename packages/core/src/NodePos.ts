@@ -153,7 +153,7 @@ export class NodePos {
       }
 
       // Pass the node for both block and inline nodes to ensure correct node reference
-      const childNodePos = new NodePos($pos, this.editor, isBlock, isBlock || isInline ? node : null)
+      const childNodePos = new NodePos($pos, this.editor, isBlock, isBlock || isInline ? null : node)
 
       if (isBlock) {
         childNodePos.actualDepth = this.depth + 1
