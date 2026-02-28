@@ -245,7 +245,7 @@ export const Link = Mark.create<LinkOptions>({
         const hasProtocol = /^[a-z][a-z0-9+.-]*:\/\//i.test(url)
         const hasMaybeProtocol = /^[a-z][a-z0-9+.-]*:/i.test(url)
 
-        if (hasProtocol || (hasMaybeProtocol && !url.includes('@'))) {
+        if (hasProtocol || (hasMaybeProtocol || !url.includes('@'))) {
           return true
         }
         // Strip userinfo (user:pass@) if present, then extract hostname
