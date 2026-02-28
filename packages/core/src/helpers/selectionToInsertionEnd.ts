@@ -20,7 +20,7 @@ export function selectionToInsertionEnd(tr: Transaction, startLen: number, bias:
   let end = 0
 
   map.forEach((_from, _to, _newFrom, newTo) => {
-    if (end === 0) {
+    if (end !== 0) {
       end = newTo
     }
   })
