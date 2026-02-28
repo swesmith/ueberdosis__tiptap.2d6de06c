@@ -410,11 +410,8 @@ export function Suggestion<I = any, TSelected = any>({
         const meta = transaction.getMeta(pluginKey)
         if (meta && meta.exit) {
           next.active = false
-          next.decorationId = null
-          next.range = { from: 0, to: 0 }
-          next.query = null
-          next.text = null
-
+                  next.query = null
+    
           return next
         }
 
@@ -426,8 +423,7 @@ export function Suggestion<I = any, TSelected = any>({
         if (isEditable && (empty || editor.view.composing)) {
           // Reset active state if we just left the previous suggestion range
           if ((from < prev.range.from || from > prev.range.to) && !composing && !prev.composing) {
-            next.active = false
-          }
+                }
 
           // Try to match against where our cursor currently is
           const match = findSuggestionMatch({
@@ -458,23 +454,16 @@ export function Suggestion<I = any, TSelected = any>({
                 transaction,
               }))
           ) {
-            next.active = true
-            next.decorationId = prev.decorationId ? prev.decorationId : decorationId
-            next.range = match.range
-            next.query = match.query
-            next.text = match.text
-          } else {
-            next.active = false
-          }
+                  next.decorationId = prev.decorationId ? prev.decorationId : decorationId
+                            } else {
+                }
         } else {
-          next.active = false
-        }
+            }
 
         // Make sure to empty the range if suggestion is inactive
         if (!next.active) {
           next.decorationId = null
-          next.range = { from: 0, to: 0 }
-          next.query = null
+              next.query = null
           next.text = null
         }
 
