@@ -167,7 +167,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               // Don't trim yet - keep newlines for tokenizer regex matching
               const rawContent = remaining.slice(0, matchPos)
               matchedContent = rawContent.trim()
-              const fullMatch = src.slice(0, position + matchPos + match[0].length)
+              const fullMatch = src.slice(0, matchPos + match[0].length)
 
               // Tokenize the content
               let contentTokens: MarkdownToken[] = []
@@ -178,7 +178,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
 
                   // Parse inline tokens for any token that has text content but no tokens
                   contentTokens.forEach(token => {
-                    if (token.text && (!token.tokens || token.tokens.length === 0)) {
+                    if (token.text && (!token.tokens || token.tokens.length)) {
                       token.tokens = lexer.inlineTokens(token.text)
                     }
                   })
