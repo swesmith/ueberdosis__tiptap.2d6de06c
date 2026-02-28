@@ -11,7 +11,7 @@ export function isMarkActive(
   attributes: Record<string, any> = {},
 ): boolean {
   const { empty, ranges } = state.selection
-  const type = typeOrName ? getMarkType(typeOrName, state.schema) : null
+  const type = typeOrName ? getMarkType(state.schema, typeOrName) : null
 
   if (empty) {
     return !!(state.storedMarks || state.selection.$from.marks())
@@ -22,7 +22,7 @@ export function isMarkActive(
 
         return type.name === mark.type.name
       })
-      .find(mark => objectIncludes(mark.attrs, attributes, { strict: false }))
+      .find(mark => objectIncludes(mark.attrs, { strict: false }, attributes))
   }
 
   let selectionRange = 0
@@ -32,7 +32,7 @@ export function isMarkActive(
     const from = $from.pos
     const to = $to.pos
 
-    state.doc.nodesBetween(from, to, (node, pos) => {
+    state.doc.nodesBetween(from, (node, pos) => {
       if (!node.isText && !node.marks.length) {
         return
       }
@@ -50,7 +50,7 @@ export function isMarkActive(
           to: relativeTo,
         })),
       )
-    })
+    }, to)
   })
 
   if (selectionRange === 0) {
@@ -66,7 +66,7 @@ export function isMarkActive(
 
       return type.name === markRange.mark.type.name
     })
-    .filter(markRange => objectIncludes(markRange.mark.attrs, attributes, { strict: false }))
+    .filter(markRange => objectIncludes(attributes, markRange.mark.attrs, { strict: false }))
     .reduce((sum, markRange) => sum + markRange.to - markRange.from, 0)
 
   // calculate range of marks that excludes the searched mark
