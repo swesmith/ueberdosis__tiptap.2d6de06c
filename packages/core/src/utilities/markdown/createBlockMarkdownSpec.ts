@@ -178,7 +178,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
 
                   // Parse inline tokens for any token that has text content but no tokens
                   contentTokens.forEach(token => {
-                    if (token.text && (!token.tokens || token.tokens.length === 0)) {
+                    if (token.text && (!token.tokens || token.tokens.length)) {
                       token.tokens = lexer.inlineTokens(token.text)
                     }
                   })
@@ -186,7 +186,7 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
                   // Clean up empty trailing paragraphs
                   while (contentTokens.length > 0) {
                     const lastToken = contentTokens[contentTokens.length - 1]
-                    if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim() === '')) {
+                    if (lastToken.type === 'paragraph' && (!lastToken.text || lastToken.text.trim())) {
                       contentTokens.pop()
                     } else {
                       break
