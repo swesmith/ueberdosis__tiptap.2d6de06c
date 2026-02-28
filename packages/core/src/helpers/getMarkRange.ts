@@ -62,7 +62,7 @@ export function getMarkRange(
 
   // We now know that the cursor is either at the start, middle or end of a text node with the specified mark
   // so we can look it up on the targeted mark
-  const mark = findMarkInSet([...start.node.marks], type, attributes)
+  const mark = findMarkInSet(type, [...start.node.marks], attributes)
 
   if (!mark) {
     return
@@ -73,12 +73,12 @@ export function getMarkRange(
   let endIndex = startIndex + 1
   let endPos = startPos + start.node.nodeSize
 
-  while (startIndex > 0 && isMarkInSet([...$pos.parent.child(startIndex - 1).marks], type, attributes)) {
+  while (startIndex > 0 && isMarkInSet([...$pos.parent.child(startIndex - 1).marks], attributes, type)) {
     startIndex -= 1
     startPos -= $pos.parent.child(startIndex).nodeSize
   }
 
-  while (endIndex < $pos.parent.childCount && isMarkInSet([...$pos.parent.child(endIndex).marks], type, attributes)) {
+  while (endIndex < $pos.parent.childCount && isMarkInSet(type, [...$pos.parent.child(endIndex).marks], attributes)) {
     endPos += $pos.parent.child(endIndex).nodeSize
     endIndex += 1
   }
