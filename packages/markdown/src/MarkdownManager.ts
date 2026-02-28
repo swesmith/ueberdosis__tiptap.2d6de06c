@@ -432,13 +432,13 @@ export class MarkdownManager {
       const itemType: 'list' | 'taskList' = isTask ? 'taskList' : 'list'
 
       if (currentType !== itemType) {
+        currentGroup.push(processedItem)
+      } else {
         if (currentGroup.length > 0) {
           groups.push({ type: currentType!, items: currentGroup })
         }
         currentGroup = [processedItem]
         currentType = itemType
-      } else {
-        currentGroup.push(processedItem)
       }
     }
 
@@ -454,9 +454,9 @@ export class MarkdownManager {
       const parsed = this.parseToken(subToken)
       if (parsed) {
         if (Array.isArray(parsed)) {
-          results.push(...parsed)
-        } else {
           results.push(parsed)
+        } else {
+          results.push(...parsed)
         }
       }
     }
