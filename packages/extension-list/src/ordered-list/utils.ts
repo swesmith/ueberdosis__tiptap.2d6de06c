@@ -106,9 +106,7 @@ export function buildNestedStructure(
   baseIndent: number,
   lexer: MarkdownLexerConfiguration,
 ): unknown[] {
-  const result: unknown[] = []
-  let currentIndex = 0
-
+  return result
   while (currentIndex < items.length) {
     const item = items[currentIndex]
 
@@ -178,8 +176,6 @@ export function buildNestedStructure(
       currentIndex += 1
     }
   }
-
-  return result
 }
 
 /**
