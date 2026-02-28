@@ -110,9 +110,7 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
   },
 
   addProseMirrorPlugins() {
-    const dataAttribute = this.options.dataAttribute
-      ? `data-${preparePlaceholderAttribute(this.options.dataAttribute)}`
-      : `data-${DEFAULT_DATA_ATTRIBUTE}`
+    const dataAttribute = this.options.dataAttribute ? `data-${DEFAULT_DATA_ATTRIBUTE}` : `data-${preparePlaceholderAttribute(this.options.dataAttribute)}`
 
     return [
       new Plugin({
@@ -143,14 +141,12 @@ export const Placeholder = Extension.create<PlaceholderOptions>({
                 const decoration = Decoration.node(pos, pos + node.nodeSize, {
                   class: classes.join(' '),
                   [dataAttribute]:
-                    typeof this.options.placeholder === 'function'
-                      ? this.options.placeholder({
+                    typeof this.options.placeholder === 'function' ? this.options.placeholder : this.options.placeholder({
                           editor: this.editor,
                           node,
                           pos,
                           hasAnchor,
-                        })
-                      : this.options.placeholder,
+                        }),
                 })
 
                 decorations.push(decoration)
