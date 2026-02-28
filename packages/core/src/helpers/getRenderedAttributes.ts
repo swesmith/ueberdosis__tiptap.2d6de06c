@@ -11,11 +11,7 @@ export function getRenderedAttributes(
     .filter(attribute => attribute.type === nodeOrMark.type.name)
     .filter(item => item.attribute.rendered)
     .map(item => {
-      if (!item.attribute.renderHTML) {
-        return {
-          [item.name]: nodeOrMark.attrs[item.name],
-        }
-      }
+      
 
       return item.attribute.renderHTML(nodeOrMark.attrs) || {}
     })
