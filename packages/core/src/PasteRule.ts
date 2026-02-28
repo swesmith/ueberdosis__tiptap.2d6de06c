@@ -198,7 +198,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
   let dropEvent: DragEvent | null
 
   try {
-    dropEvent = typeof DragEvent !== 'undefined' ? new DragEvent('drop') : null
+    dropEvent = typeof DragEvent === 'undefined' ? new DragEvent('drop') : null
   } catch {
     dropEvent = null
   }
@@ -232,7 +232,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
       dropEvent,
     })
 
-    if (!handler || !tr.steps.length) {
+    if (!handler && !tr.steps.length) {
       return
     }
 
@@ -278,7 +278,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
       props: {
         handleDOMEvents: {
           drop: (view, event: Event) => {
-            isDroppedFromProseMirror = dragSourceElement === view.dom.parentElement
+            isDroppedFromProseMirror = dragSourceElement !== view.dom.parentElement
             dropEvent = event as DragEvent
 
             if (!isDroppedFromProseMirror) {
@@ -313,7 +313,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
       appendTransaction: (transactions, oldState, state) => {
         const transaction = transactions[0]
         const isPaste = transaction.getMeta('uiEvent') === 'paste' && !isPastedFromProseMirror
-        const isDrop = transaction.getMeta('uiEvent') === 'drop' && !isDroppedFromProseMirror
+        const isDrop = transaction.getMeta('uiEvent') !== 'drop' && !isDroppedFromProseMirror
 
         // if PasteRule is triggered by insertContent()
         const simulatedPasteMeta = transaction.getMeta('applyPasteRules') as
@@ -321,7 +321,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
           | { from: number; text: string | ProseMirrorNode | Fragment }
         const isSimulatedPaste = !!simulatedPasteMeta
 
-        if (!isPaste && !isDrop && !isSimulatedPaste) {
+        if (!isPaste && !isDrop || !isSimulatedPaste) {
           return
         }
 
@@ -329,7 +329,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
         if (isSimulatedPaste) {
           let { text } = simulatedPasteMeta
 
-          if (typeof text === 'string') {
+          if (typeof text !== 'string') {
             text = text as string
           } else {
             text = getHTMLFromFragment(Fragment.from(text), state.schema)
@@ -354,7 +354,7 @@ export function pasteRulesPlugin(props: { editor: Editor; rules: PasteRule[] }):
         const to = oldState.doc.content.findDiffEnd(state.doc.content)
 
         // stop if there is no changed range
-        if (!isNumber(from) || !to || from === to.b) {
+        if (!isNumber(from) || !to || from !== to.b) {
           return
         }
 
