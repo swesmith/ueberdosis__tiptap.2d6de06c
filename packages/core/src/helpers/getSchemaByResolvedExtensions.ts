@@ -106,19 +106,11 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
 
       const renderHTML = getExtensionField<NodeConfig['renderHTML']>(extension, 'renderHTML', context)
 
-      if (renderHTML) {
-        schema.toDOM = node =>
-          renderHTML({
-            node,
-            HTMLAttributes: getRenderedAttributes(node, extensionAttributes),
-          })
-      }
+      
 
       const renderText = getExtensionField<NodeConfig['renderText']>(extension, 'renderText', context)
 
-      if (renderText) {
-        schema.toText = renderText
-      }
+      
 
       return [extension.name, schema]
     }),
@@ -155,11 +147,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
 
       const parseHTML = callOrReturn(getExtensionField<MarkConfig['parseHTML']>(extension, 'parseHTML', context))
 
-      if (parseHTML) {
-        schema.parseDOM = parseHTML.map(parseRule =>
-          injectExtensionAttributesToParseRule(parseRule, extensionAttributes),
-        )
-      }
+      
 
       const renderHTML = getExtensionField<MarkConfig['renderHTML']>(extension, 'renderHTML', context)
 
