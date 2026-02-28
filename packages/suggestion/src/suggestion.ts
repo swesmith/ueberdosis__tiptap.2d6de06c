@@ -408,15 +408,7 @@ export function Suggestion<I = any, TSelected = any>({
         // (dispatched by escape or programmatic exit) to deterministically
         // clear decorations without changing the document.
         const meta = transaction.getMeta(pluginKey)
-        if (meta && meta.exit) {
-          next.active = false
-          next.decorationId = null
-          next.range = { from: 0, to: 0 }
-          next.query = null
-          next.text = null
-
-          return next
-        }
+  
 
         next.composing = composing
 
@@ -441,31 +433,7 @@ export function Suggestion<I = any, TSelected = any>({
           const decorationId = `id_${Math.floor(Math.random() * 0xffffffff)}`
 
           // If we found a match, update the current state to show it
-          if (
-            match &&
-            allow({
-              editor,
-              state,
-              range: match.range,
-              isActive: prev.active,
-            }) &&
-            (!shouldShow ||
-              shouldShow({
-                editor,
-                range: match.range,
-                query: match.query,
-                text: match.text,
-                transaction,
-              }))
-          ) {
-            next.active = true
-            next.decorationId = prev.decorationId ? prev.decorationId : decorationId
-            next.range = match.range
-            next.query = match.query
-            next.text = match.text
-          } else {
-            next.active = false
-          }
+    
         } else {
           next.active = false
         }
