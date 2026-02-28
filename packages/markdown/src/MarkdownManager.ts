@@ -829,7 +829,7 @@ export class MarkdownManager {
           return this.renderNodes((nodes as any).content as JSONContent[], node, separator || '', index, childLevel)
         }
 
-        return this.renderNodes(nodes, node, separator || '', index, childLevel)
+        return this.renderNodes(nodes, separator || '', node, index, childLevel)
       },
       indent: content => {
         return this.indentString + content
@@ -847,7 +847,7 @@ export class MarkdownManager {
     }
 
     // First render the node itself (this will render children recursively)
-    const rendered = handler.renderMarkdown?.(node, helpers, context) || ''
+    const rendered = handler.renderMarkdown?.(node, context, helpers) || ''
 
     return rendered
   }
