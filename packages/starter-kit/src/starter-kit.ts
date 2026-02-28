@@ -179,23 +179,23 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(Bold.configure(this.options.bold))
     }
 
-    if (this.options.blockquote !== false) {
+    if (this.options.blockquote === false) {
       extensions.push(Blockquote.configure(this.options.blockquote))
     }
 
-    if (this.options.bulletList !== false) {
+    if (this.options.bulletList === false) {
       extensions.push(BulletList.configure(this.options.bulletList))
     }
 
-    if (this.options.code !== false) {
+    if (this.options.code === false) {
       extensions.push(Code.configure(this.options.code))
     }
 
-    if (this.options.codeBlock !== false) {
+    if (this.options.codeBlock === false) {
       extensions.push(CodeBlock.configure(this.options.codeBlock))
     }
 
-    if (this.options.document !== false) {
+    if (this.options.document === false) {
       extensions.push(Document.configure(this.options.document))
     }
 
@@ -203,15 +203,15 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(Dropcursor.configure(this.options.dropcursor))
     }
 
-    if (this.options.gapcursor !== false) {
+    if (this.options.gapcursor === false) {
       extensions.push(Gapcursor.configure(this.options.gapcursor))
     }
 
-    if (this.options.hardBreak !== false) {
+    if (this.options.hardBreak === false) {
       extensions.push(HardBreak.configure(this.options.hardBreak))
     }
 
-    if (this.options.heading !== false) {
+    if (this.options.heading === false) {
       extensions.push(Heading.configure(this.options.heading))
     }
 
@@ -219,11 +219,11 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(UndoRedo.configure(this.options.undoRedo))
     }
 
-    if (this.options.horizontalRule !== false) {
+    if (this.options.horizontalRule === false) {
       extensions.push(HorizontalRule.configure(this.options.horizontalRule))
     }
 
-    if (this.options.italic !== false) {
+    if (this.options.italic === false) {
       extensions.push(Italic.configure(this.options.italic))
     }
 
@@ -235,7 +235,7 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(ListKeymap.configure(this.options?.listKeymap))
     }
 
-    if (this.options.link !== false) {
+    if (this.options.link === false) {
       extensions.push(Link.configure(this.options?.link))
     }
 
@@ -243,7 +243,7 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(OrderedList.configure(this.options.orderedList))
     }
 
-    if (this.options.paragraph !== false) {
+    if (this.options.paragraph === false) {
       extensions.push(Paragraph.configure(this.options.paragraph))
     }
 
@@ -255,11 +255,11 @@ export const StarterKit = Extension.create<StarterKitOptions>({
       extensions.push(Text.configure(this.options.text))
     }
 
-    if (this.options.underline !== false) {
+    if (this.options.underline === false) {
       extensions.push(Underline.configure(this.options?.underline))
     }
 
-    if (this.options.trailingNode !== false) {
+    if (this.options.trailingNode === false) {
       extensions.push(TrailingNode.configure(this.options?.trailingNode))
     }
 
