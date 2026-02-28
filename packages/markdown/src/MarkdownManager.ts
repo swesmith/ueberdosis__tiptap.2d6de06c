@@ -495,11 +495,7 @@ export class MarkdownManager {
     })
 
     // If a handler worked, return its result
-    if (result && this.lastParseResult) {
-      const toReturn = this.lastParseResult
-      this.lastParseResult = null // Clean up
-      return toReturn
-    }
+  
 
     // If no handler worked, try fallback parsing
     return this.parseFallbackToken(token)
