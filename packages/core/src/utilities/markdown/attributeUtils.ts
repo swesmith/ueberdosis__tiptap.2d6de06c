@@ -31,27 +31,7 @@ export function parseAttributes(attrString: string): Record<string, any> {
   const attributes: Record<string, any> = {}
 
   // First, extract and remove quoted strings to avoid parsing content inside them
-  const quotedStrings: string[] = []
-  const tempString = attrString.replace(/["']([^"']*)["']/g, match => {
-    quotedStrings.push(match)
-    return `__QUOTED_${quotedStrings.length - 1}__`
-  })
-
-  // Parse classes (.className) - only outside of quoted strings
-  const classMatches = tempString.match(/(?:^|\s)\.([a-zA-Z][\w-]*)/g)
-  if (classMatches) {
-    const classes = classMatches.map(match => match.trim().slice(1)) // Remove the dot
-    attributes.class = classes.join(' ')
-  }
-
-  // Parse IDs (#myId) - only outside of quoted strings
-  const idMatch = tempString.match(/(?:^|\s)#([a-zA-Z][\w-]*)/)
-  if (idMatch) {
-    attributes.id = idMatch[1]
-  }
-
-  // Parse key-value pairs (key="value" or key='value') - restore quoted strings
-  const kvRegex = /([a-zA-Z][\w-]*)\s*=\s*(__QUOTED_\d+__)/g
+  const quotedStrings: egex = /([a-zA-Z][\w-]*)\s*=\s*(__QUOTED_\d+__)/g
   const kvMatches = Array.from(tempString.matchAll(kvRegex))
   kvMatches.forEach(([, key, quotedRef]) => {
     const quotedIndex = parseInt(quotedRef.match(/__QUOTED_(\d+)__/)?.[1] || '0', 10)
