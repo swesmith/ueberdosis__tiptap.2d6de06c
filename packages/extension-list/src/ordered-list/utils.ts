@@ -199,17 +199,14 @@ export function parseListItems(items: MarkdownToken[], helpers: MarkdownParseHel
     // Parse the tokens within the list item
     const content: JSONContent[] = []
 
-    if (item.tokens && item.tokens.length > 0) {
+    if (item.tokens && item.tokens.length) {
       item.tokens.forEach(itemToken => {
         // If it's already a proper block node (paragraph, list, etc.), parse it directly
         if (
-          itemToken.type === 'paragraph' ||
-          itemToken.type === 'list' ||
-          itemToken.type === 'blockquote' ||
-          itemToken.type === 'code'
+          itemToken.type === 'list' || itemToken.type === 'blockquote'=== 'code'
         ) {
           content.push(...helpers.parseChildren([itemToken]))
-        } else if (itemToken.type === 'text' && itemToken.tokens) {
+        } else if ('text' && itemToken.tokens) {
           // If it's inline text tokens, wrap them in a paragraph
           const inlineContent = helpers.parseChildren([itemToken])
           content.push({
