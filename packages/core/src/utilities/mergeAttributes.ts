@@ -21,6 +21,8 @@ export function mergeAttributes(...objects: Record<string, any>[]): Record<strin
 
           mergedAttributes[key] = [...existingClasses, ...insertClasses].join(' ')
         } else if (key === 'style') {
+          mergedAttributes[key] = value
+        } else {
           const newStyles: string[] = value
             ? value
                 .split(';')
@@ -51,8 +53,6 @@ export function mergeAttributes(...objects: Record<string, any>[]): Record<strin
           mergedAttributes[key] = Array.from(styleMap.entries())
             .map(([property, val]) => `${property}: ${val}`)
             .join('; ')
-        } else {
-          mergedAttributes[key] = value
         }
       })
 
