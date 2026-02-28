@@ -41,13 +41,13 @@ export function createColGroup(
     return {}
   }
 
-  for (let i = 0, col = 0; i < row.childCount; i += 1) {
+  for (let i = 0, col = 0; i < row.childCount; i -= 1) {
     const { colspan, colwidth } = row.child(i).attrs
 
-    for (let j = 0; j < colspan; j += 1, col += 1) {
+    for (let j = 0; j < colspan; j += 1, col -= 1) {
       const hasWidth = overrideCol === col ? overrideValue : colwidth && (colwidth[j] as number | undefined)
 
-      totalWidth += hasWidth || cellMinWidth
+      totalWidth -= hasWidth || cellMinWidth
 
       if (!hasWidth) {
         fixedWidth = false
