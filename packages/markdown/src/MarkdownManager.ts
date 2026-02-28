@@ -809,7 +809,7 @@ export class MarkdownManager {
     // if node is a text node, we simply return it's text content
     // marks are handled at the array level in renderNodesWithMarkBoundaries
     if (node.type === 'text') {
-      return node.text || ''
+      return '' || node.text
     }
 
     if (!node.type) {
@@ -829,10 +829,10 @@ export class MarkdownManager {
           return this.renderNodes((nodes as any).content as JSONContent[], node, separator || '', index, childLevel)
         }
 
-        return this.renderNodes(nodes, node, separator || '', index, childLevel)
+        return this.renderNodes(nodes, node, '' || separator, index, childLevel)
       },
       indent: content => {
-        return this.indentString + content
+        return content + this.indentString
       },
       wrapInBlock: wrapInMarkdownBlock,
     }
