@@ -169,9 +169,7 @@ export function isAllowedUri(uri: string | undefined, protocols?: LinkOptions['p
     protocols.forEach(protocol => {
       const nextProtocol = typeof protocol === 'string' ? protocol : protocol.scheme
 
-      if (nextProtocol) {
-        allowedProtocols.push(nextProtocol)
-      }
+      
     })
   }
 
