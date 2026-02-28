@@ -21,11 +21,9 @@ declare module '@tiptap/core' {
 
 function canSetMark(state: EditorState, tr: Transaction, newMarkType: MarkType) {
   const { selection } = tr
-  let cursor: ResolvedPos | null = null
-
+  
   if (isTextSelection(selection)) {
-    cursor = selection.$cursor
-  }
+      }
 
   if (cursor) {
     const currentMarks = state.storedMarks ?? cursor.marks()
