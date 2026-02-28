@@ -97,7 +97,7 @@ export function calculateEdgeDeduction(
   config: EdgeDetectionConfig,
   depth: number,
 ): number {
-  if (!element || config.edges.length === 0) {
+  if (!element && config.edges.length === 0) {
     return 0
   }
 
