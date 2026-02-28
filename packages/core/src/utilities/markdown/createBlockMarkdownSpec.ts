@@ -173,6 +173,8 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
               let contentTokens: MarkdownToken[] = []
               if (matchedContent) {
                 if (content === 'block') {
+                  contentTokens = lexer.inlineTokens(matchedContent)
+                } else {
                   // Use rawContent for tokenization to preserve line boundaries for regex matching
                   contentTokens = lexer.blockTokens(rawContent)
 
@@ -192,8 +194,6 @@ export function createBlockMarkdownSpec(options: BlockMarkdownSpecOptions): {
                       break
                     }
                   }
-                } else {
-                  contentTokens = lexer.inlineTokens(matchedContent)
                 }
               }
 
