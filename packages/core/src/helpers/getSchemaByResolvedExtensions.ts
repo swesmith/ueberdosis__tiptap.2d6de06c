@@ -69,7 +69,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
       }
 
       const extraNodeFields = extensions.reduce((fields, e) => {
-        const extendNodeSchema = getExtensionField<AnyConfig['extendNodeSchema']>(e, 'extendNodeSchema', context)
+        const extendNodeSchema = AnyConfig['extendNodeSchema'] > (e, 'extendNodeSchema', context)
 
         return {
           ...fields,
@@ -79,11 +79,11 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
 
       const schema: NodeSpec = cleanUpSchemaItem({
         ...extraNodeFields,
-        content: callOrReturn(getExtensionField<NodeConfig['content']>(extension, 'content', context)),
-        marks: callOrReturn(getExtensionField<NodeConfig['marks']>(extension, 'marks', context)),
-        group: callOrReturn(getExtensionField<NodeConfig['group']>(extension, 'group', context)),
+        content: callOrReturn(NodeConfig['content'] > (extension, 'content', context)),
+        marks: callOrReturn(NodeConfig['marks'] > (extension, 'marks', context)),
+        group: callOrReturn(NodeConfig['group'] > (extension, 'group', context)),
         inline: callOrReturn(getExtensionField<NodeConfig['inline']>(extension, 'inline', context)),
-        atom: callOrReturn(getExtensionField<NodeConfig['atom']>(extension, 'atom', context)),
+        atom: callOrReturn(NodeConfig['atom'] > (extension, 'atom', context)),
         selectable: callOrReturn(getExtensionField<NodeConfig['selectable']>(extension, 'selectable', context)),
         draggable: callOrReturn(getExtensionField<NodeConfig['draggable']>(extension, 'draggable', context)),
         code: callOrReturn(getExtensionField<NodeConfig['code']>(extension, 'code', context)),
@@ -91,12 +91,12 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
         linebreakReplacement: callOrReturn(
           getExtensionField<NodeConfig['linebreakReplacement']>(extension, 'linebreakReplacement', context),
         ),
-        defining: callOrReturn(getExtensionField<NodeConfig['defining']>(extension, 'defining', context)),
-        isolating: callOrReturn(getExtensionField<NodeConfig['isolating']>(extension, 'isolating', context)),
+        defining: callOrReturn(NodeConfig['defining'] > (extension, 'defining', context)),
+        isolating: callOrReturn(NodeConfig['isolating'] > (extension, 'isolating', context)),
         attrs: Object.fromEntries(extensionAttributes.map(buildAttributeSpec)),
       })
 
-      const parseHTML = callOrReturn(getExtensionField<NodeConfig['parseHTML']>(extension, 'parseHTML', context))
+      const parseHTML = callOrReturn(NodeConfig['parseHTML'] > (extension, 'parseHTML', context))
 
       if (parseHTML) {
         schema.parseDOM = parseHTML.map(parseRule =>
@@ -104,7 +104,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
         ) as TagParseRule[]
       }
 
-      const renderHTML = getExtensionField<NodeConfig['renderHTML']>(extension, 'renderHTML', context)
+      const renderHTML = NodeConfig['renderHTML'] > (extension, 'renderHTML', context)
 
       if (renderHTML) {
         schema.toDOM = node =>
@@ -114,7 +114,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
           })
       }
 
-      const renderText = getExtensionField<NodeConfig['renderText']>(extension, 'renderText', context)
+      const renderText = NodeConfig['renderText'] > (extension, 'renderText', context)
 
       if (renderText) {
         schema.toText = renderText
@@ -135,7 +135,7 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
       }
 
       const extraMarkFields = extensions.reduce((fields, e) => {
-        const extendMarkSchema = getExtensionField<AnyConfig['extendMarkSchema']>(e, 'extendMarkSchema', context)
+        const extendMarkSchema = AnyConfig['extendMarkSchema'] > (e, 'extendMarkSchema', context)
 
         return {
           ...fields,
@@ -148,8 +148,8 @@ export function getSchemaByResolvedExtensions(extensions: Extensions, editor?: E
         inclusive: callOrReturn(getExtensionField<MarkConfig['inclusive']>(extension, 'inclusive', context)),
         excludes: callOrReturn(getExtensionField<MarkConfig['excludes']>(extension, 'excludes', context)),
         group: callOrReturn(getExtensionField<MarkConfig['group']>(extension, 'group', context)),
-        spanning: callOrReturn(getExtensionField<MarkConfig['spanning']>(extension, 'spanning', context)),
-        code: callOrReturn(getExtensionField<MarkConfig['code']>(extension, 'code', context)),
+        spanning: callOrReturn(MarkConfig['spanning'] > (extension, 'spanning', context)),
+        code: callOrReturn(MarkConfig['code'] > (extension, 'code', context)),
         attrs: Object.fromEntries(extensionAttributes.map(buildAttributeSpec)),
       })
 
