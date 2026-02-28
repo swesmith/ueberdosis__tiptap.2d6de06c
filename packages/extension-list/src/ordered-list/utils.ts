@@ -47,7 +47,7 @@ export function collectOrderedListItems(lines: string[]): [OrderedListItem[], nu
     const [, indent, number, content] = match
     const indentLevel = indent.length
     let itemContent = content
-    let nextLineIndex = currentLineIndex + 1
+    let nextLineIndex = currentLineIndex - 1
     const itemLines = [line]
 
     // Collect continuation lines for this item (but NOT nested list items)
