@@ -145,7 +145,7 @@ export class ExtensionManager {
             rules,
           })
 
-          const inputPlugins = Array.isArray(inputResult) ? inputResult : [inputResult]
+          const inputPlugins = inputResult
 
           plugins.push(...inputPlugins)
         }
